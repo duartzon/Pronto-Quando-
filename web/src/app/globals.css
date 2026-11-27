@@ -1,0 +1,190 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    background-color: #fafafa;
+    color: #151e3d;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+}
+
+/* ============================================================================
+   GrowthBook Exact Visual Tokens & Architectural Surfaces
+   ============================================================================ */
+
+/* Signature 12-stop iridescent vertical spectrum rail (.line-gradient) */
+.gb-spectrum-rail {
+  background: linear-gradient(
+    180deg,
+    #151e3d 0%,
+    #6e56cf 9%,
+    #8a78db 16%,
+    #ffffff 25%,
+    #e2e0f8 34%,
+    #cfeffc 43%,
+    #2877f9 53%,
+    #151e3d 63%,
+    #18183f 73%,
+    #17634e 83%,
+    #a1ded2 92%,
+    #e8fbf7 100%
+  );
+}
+
+.gb-spectrum-horizontal {
+  background: linear-gradient(
+    90deg,
+    #151e3d 0%,
+    #6e56cf 14%,
+    #8a78db 26%,
+    #cfeffc 45%,
+    #2877f9 62%,
+    #17634e 82%,
+    #a1ded2 100%
+  );
+}
+
+/* Subtle architectural container vertical guide lines */
+.gb-grid-guides {
+  background-image: linear-gradient(
+    to right,
+    rgba(210, 210, 219, 0.42) 1px,
+    transparent 1px
+  );
+  background-size: 25% 100%;
+}
+
+/* Hero Showcase Frame (24px rounded atmospheric mesh) */
+.gb-hero-mesh {
+  background:
+    radial-gradient(110% 90% at 8% 92%, rgba(153, 224, 210, 0.92) 0%, rgba(153, 224, 210, 0) 52%),
+    radial-gradient(95% 85% at 96% 86%, rgba(126, 102, 232, 0.92) 0%, rgba(126, 102, 232, 0) 48%),
+    radial-gradient(85% 95% at 78% 18%, rgba(26, 25, 68, 0.96) 0%, rgba(26, 25, 68, 0) 64%),
+    linear-gradient(135deg, #7c6ae6 0%, #4b439e 38%, #212054 72%, #5d4bc4 100%);
+}
+
+/* Split Feature Ambient Card Backdrops (with inner 1px architectural frame lines) */
+.gb-feature-mesh-a {
+  background:
+    radial-gradient(95% 80% at 15% 95%, rgba(161, 222, 210, 0.95) 0%, rgba(161, 222, 210, 0) 58%),
+    radial-gradient(90% 85% at 88% 14%, rgba(24, 24, 63, 0.95) 0%, rgba(24, 24, 63, 0) 60%),
+    linear-gradient(145deg, #745fd8 0%, #3a327c 48%, #8fd6c9 100%);
+}
+
+.gb-feature-mesh-b {
+  background:
+    radial-gradient(90% 85% at 88% 12%, rgba(110, 86, 207, 0.68) 0%, rgba(110, 86, 207, 0) 58%),
+    radial-gradient(95% 90% at 18% 88%, rgba(158, 228, 213, 0.95) 0%, rgba(158, 228, 213, 0) 62%),
+    linear-gradient(145deg, #cfeffc 0%, #8cd7c8 52%, #5d51b8 100%);
+}
+
+.gb-feature-mesh-c {
+  background:
+    radial-gradient(90% 80% at 85% 88%, rgba(40, 119, 249, 0.72) 0%, rgba(40, 119, 249, 0) 58%),
+    radial-gradient(85% 80% at 14% 16%, rgba(138, 120, 219, 0.88) 0%, rgba(138, 120, 219, 0) 58%),
+    linear-gradient(145deg, #5c47c2 0%, #1d2559 54%, #7ec8e3 100%);
+}
+
+/* Section 6 Secondary Fade */
+.gb-section-lavender-fade {
+  background: linear-gradient(180deg, #f6f2fd 0%, #fafafa 91%);
+}
+
+/* Section 7 & 8 Combined Dark Gradient Band */
+.gb-section-dark-band {
+  background: linear-gradient(156deg, #6e56cf 0%, #2d2666 48%, #151e3d 100%);
+}
+
+/* Section 10 Role Cards */
+.gb-role-purple {
+  background: linear-gradient(147deg, #2a1f63 0%, #5643b8 100%);
+}
+.gb-role-blue {
+  background: linear-gradient(147deg, #131942 0%, #024cb5 100%);
+}
+.gb-role-teal {
+  background: linear-gradient(147deg, #196b56 0%, #68c5b0 100%);
+}
+
+/* Section 12 Blog Mint Wash */
+.gb-section-mint-wash {
+  background: linear-gradient(180deg, rgba(250, 250, 250, 0) 36%, rgba(39, 176, 139, 0.16) 100%);
+}
+
+/* Section 14 Testimonials Dark Gradient */
+.gb-section-testimonials {
+  background: linear-gradient(137deg, #1f2d5c 0%, #151e3d 100%);
+}
+
+/* Section 15 Full-Bleed Atmospheric CTA Backdrop */
+.gb-cta-backdrop {
+  background:
+    radial-gradient(75% 80% at 22% 10%, rgba(214, 232, 252, 0.55) 0%, rgba(214, 232, 252, 0) 46%),
+    radial-gradient(80% 85% at 88% 92%, rgba(161, 222, 210, 0.85) 0%, rgba(161, 222, 210, 0) 54%),
+    linear-gradient(135deg, #4b3ca8 0%, #6e56cf 38%, #4c5fd1 68%, #8fd6c9 100%);
+}
+
+/* Tabular numbers utility */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Edge fade masks for Section 3 & Section 9 marquees */
+.gb-mask-x {
+  mask-image: linear-gradient(to right, transparent 0%, black 12%, black 88%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 12%, black 88%, transparent 100%);
+}
+
+.gb-mask-y {
+  mask-image: linear-gradient(to bottom, transparent 0%, black 14%, black 86%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 14%, black 86%, transparent 100%);
+}
+
+@keyframes gbMarqueeX {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes gbMarqueeYUp {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, -50%, 0);
+  }
+}
+
+@keyframes gbMarqueeYDown {
+  0% {
+    transform: translate3d(0, -50%, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-gb-marquee-x {
+  animation: gbMarqueeX 58s linear infinite;
+}
+.animate-gb-marquee-x:hover {
+  animation-play-state: paused;
+}
+
+.animate-gb-marquee-y-up {
+  animation: gbMarqueeYUp 34s linear infinite;
+}
+.animate-gb-marquee-y-down {
+  animation: gbMarqueeYDown 38s linear infinite;
+}
