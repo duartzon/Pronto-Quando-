@@ -35,10 +35,10 @@ export function HeroShowcase({ data, onOpenVault, onSelectFinding }: HeroShowcas
           </svg>
 
           <h1 className="inline-flex flex-col items-center">
-            <span className="relative inline-block">
+            <span className="relative inline-flex flex-col items-start sm:block">
               {/* Anotação manuscrita em caneta vermelha inclinada acima do início de "Dois governos." */}
               <span
-                className="font-pen pq-pen-red block sm:absolute sm:-top-9 md:-top-11 sm:-left-6 md:-left-12 text-[28px] sm:text-[36px] md:text-[42px] leading-none tracking-[0.02em] -rotate-[13deg] select-none mb-1 sm:mb-0 text-left pl-1 sm:pl-0"
+                className="font-pen pq-pen-red inline-block w-fit sm:absolute sm:-top-9 md:-top-11 sm:-left-6 md:-left-12 text-[28px] sm:text-[36px] md:text-[42px] leading-none tracking-[0.02em] -rotate-[13deg] origin-bottom-left sm:origin-center select-none mb-2 sm:mb-0 -ml-1 sm:ml-0"
               >
                 3 ANOS
                 <svg
