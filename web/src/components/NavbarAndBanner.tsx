@@ -45,8 +45,11 @@ export function NavbarAndBanner({ kpis, onOpenVault }: NavbarProps) {
               <a href="#achados-carrossel" className="py-2 hover:text-gb-purple transition-colors">
                 12 Dúvidas
               </a>
-              <a href="#transito-prf" className="py-2 hover:text-gb-purple transition-colors">
-                Acidentes
+              <a href="#impacto-cidadao" className="py-2 hover:text-gb-purple transition-colors">
+                Impacto
+              </a>
+              <a href="#conclusao" className="py-2 hover:text-gb-purple transition-colors">
+                Conclusão
               </a>
               <a href="#gerador-lai" className="py-2 hover:text-gb-purple transition-colors">
                 Cobrar
@@ -97,7 +100,8 @@ export function NavbarAndBanner({ kpis, onOpenVault }: NavbarProps) {
               <a href="#linha-do-tempo" onClick={() => setMobileOpen(false)} className="py-1">Linha do Tempo</a>
               <a href="#execucao-financeira" onClick={() => setMobileOpen(false)} className="py-1">Gastos</a>
               <a href="#achados-carrossel" onClick={() => setMobileOpen(false)} className="py-1">12 Dúvidas</a>
-              <a href="#transito-prf" onClick={() => setMobileOpen(false)} className="py-1">Acidentes</a>
+              <a href="#impacto-cidadao" onClick={() => setMobileOpen(false)} className="py-1">Impacto</a>
+              <a href="#conclusao" onClick={() => setMobileOpen(false)} className="py-1">Conclusão</a>
               <a href="#gerador-lai" onClick={() => setMobileOpen(false)} className="py-1">Cobrar</a>
             </div>
             <div className="pt-2 grid grid-cols-2 gap-2">
