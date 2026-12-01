@@ -22,54 +22,31 @@ export function HeroShowcase({ data, onOpenVault, onSelectFinding }: HeroShowcas
   return (
     <section className="w-full bg-gb-bg pt-12 md:pt-16 pb-8">
       <div className="max-w-gb mx-auto px-4 sm:px-8">
-        {/* Topo editorial: "3 ANOS" à caneta vermelha + "Dois governos." + "Pronto quando?" em fita adesiva cortada */}
-        <div className="max-w-[860px] mx-auto text-center pt-4 sm:pt-7">
-          {/* Filtro SVG sutil para textura orgânica de tinta de caneta */}
-          <svg width="0" height="0" className="absolute pointer-events-none" aria-hidden="true">
-            <defs>
-              <filter id="pq-ink-texture" x="-5%" y="-5%" width="110%" height="110%">
-                <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="2" result="noise" />
-                <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.15" xChannelSelector="R" yChannelSelector="G" />
-              </filter>
-            </defs>
-          </svg>
-
+        {/* Topo editorial: "3 ANOS" em Agrave Pro 400 + "Dois governos." menor + "Pronto quando?" em fita plástica holográfica */}
+        <div className="max-w-[860px] mx-auto text-center pt-3 sm:pt-5">
           <h1 className="inline-flex flex-col items-center">
             <span className="relative inline-flex flex-col items-start sm:block">
-              {/* Anotação manuscrita em caneta vermelha inclinada acima do início de "Dois governos." */}
+              {/* Anotação manuscrita em Agrave Pro Regular 400, menor e sem sublinhado */}
               <span
-                className="font-pen pq-pen-red inline-block w-fit sm:absolute sm:-top-9 md:-top-11 sm:-left-6 md:-left-12 text-[28px] sm:text-[36px] md:text-[42px] leading-none tracking-[0.02em] -rotate-[13deg] origin-bottom-left sm:origin-center select-none mb-2 sm:mb-0 -ml-1 sm:ml-0"
+                className="font-pen pq-pen-red inline-block w-fit sm:absolute sm:-top-5 md:-top-6 sm:-left-5 md:-left-8 text-[18px] sm:text-[21px] md:text-[24px] font-normal leading-none tracking-[0.02em] -rotate-[12deg] origin-bottom-left sm:origin-center select-none mb-1.5 sm:mb-0"
               >
                 3 ANOS
-                <svg
-                  viewBox="0 0 140 12"
-                  className="w-[88%] h-[8px] -mt-1 text-[#d92323]/85 overflow-visible"
-                  fill="none"
-                  aria-hidden="true"
-                >
-                  <path
-                    d="M3 8.5C38 4.2 92 2.8 136 6.2"
-                    stroke="currentColor"
-                    strokeWidth="2.2"
-                    strokeLinecap="round"
-                  />
-                </svg>
               </span>
 
-              <span className="block text-[42px] sm:text-[60px] lg:text-[70px] font-normal leading-[1.06] tracking-[-0.03em] text-gb-navy">
+              <span className="block text-[32px] sm:text-[42px] lg:text-[48px] font-normal leading-[1.08] tracking-[-0.028em] text-gb-navy">
                 Dois governos.
               </span>
             </span>
 
-            {/* "Pronto quando?" centralizado abaixo de "Dois governos." sobre fita adesiva cortada */}
-            <span className="pq-tape-wrap inline-block mt-2.5 sm:mt-3.5 -rotate-[1.1deg]">
-              <span className="pq-cut-tape inline-block px-7 sm:px-11 py-1.5 sm:py-2.5 text-[36px] sm:text-[52px] lg:text-[60px] font-medium leading-[1.08] tracking-[-0.028em] text-gb-navy">
+            {/* "Pronto quando?" centralizado abaixo de "Dois governos." sobre fita plástica holográfica cortada */}
+            <span className="pq-tape-wrap inline-block mt-2.5 sm:mt-3 -rotate-[1deg]">
+              <span className="pq-cut-tape inline-block px-6 sm:px-9 py-1.5 sm:py-2 text-[28px] sm:text-[38px] lg:text-[44px] font-medium leading-[1.08] tracking-[-0.026em] text-gb-navy">
                 Pronto quando?
               </span>
             </span>
           </h1>
 
-          <p className="mt-6 text-[16px] sm:text-[18px] text-gb-textSecondary">
+          <p className="mt-5 text-[15px] sm:text-[17px] text-gb-textSecondary">
             O viaduto da BR-040 em Valparaíso explicado em números oficiais.
           </p>
 
