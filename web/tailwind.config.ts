@@ -44,6 +44,7 @@ const config: Config = {
       fontFamily: {
         sans: ['var(--font-inter)', 'Inter', 'Arial', 'sans-serif'],
         mono: ['var(--font-ibm-plex-mono)', 'IBM Plex Mono', 'Consolas', 'monospace'],
+        pen: ['var(--font-hand-pen)', 'Kalam', 'cursive'],
       },
       maxWidth: {
         gb: '80rem',
