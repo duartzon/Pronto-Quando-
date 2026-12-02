@@ -35,22 +35,27 @@ export default function HomePage() {
       <NavbarAndBanner kpis={auditData.kpis} onOpenVault={handleOpenVault} />
 
       <main className="flex-1">
+        {/* Abertura + Placar Executivo */}
         <HeroShowcase
           data={auditData}
           onOpenVault={handleOpenVault}
           onSelectFinding={handleSelectFinding}
         />
 
-        <SectionHolderOne
+        {/* Cap. 1: Impacto na Sua Vida (Rotina, Bolso, Segurança + PRF) + Cap. 2: História (Linha do Tempo + Promessa x Realidade) */}
+        <SectionHolderOne data={auditData} onOpenVault={handleOpenVault} />
+
+        {/* Cap. 3: Dinheiro, Prazos e Contratos (3 KPIs + Grade 2x2 Unificada) */}
+        <DarkGradientStatsBand data={auditData} onOpenVault={handleOpenVault} />
+
+        {/* Cap. 4: 12 Dúvidas Respondidas */}
+        <SectionHolderTwo
           data={auditData}
           onOpenVault={handleOpenVault}
           onSelectFinding={handleSelectFinding}
         />
 
-        <DarkGradientStatsBand kpis={auditData.kpis} onOpenVault={handleOpenVault} />
-
-        <SectionHolderTwo data={auditData} onOpenVault={handleOpenVault} />
-
+        {/* Cap. 5: Conclusão + Cobrar + Provas para Baixar + Rodapé */}
         <BottomSections data={auditData} onOpenVault={handleOpenVault} />
       </main>
 

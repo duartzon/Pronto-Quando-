@@ -1,16 +1,19 @@
 'use client';
 
-import React from 'react';
-import { ArrowRight, ShieldAlert, TrendingUp } from 'lucide-react';
-import type { AuditBundle } from '@/types/audit';
+import React, { useState } from 'react';
+import { ArrowLeft, ArrowRight, ExternalLink } from 'lucide-react';
+import type { AuditBundle, AuditFinding } from '@/types/audit';
 
 interface SectionHolderTwoProps {
   data: AuditBundle;
   onOpenVault: (initialTab?: 'achados' | 'documentos' | 'despesas' | 'prf') => void;
+  onSelectFinding: (finding: AuditFinding) => void;
 }
 
-export function SectionHolderTwo({ data, onOpenVault }: SectionHolderTwoProps) {
-  const { kpis, prfResumoAnual } = data;
+export function SectionHolderTwo({ data, onOpenVault, onSelectFinding }: SectionHolderTwoProps) {
+  const [carouselIdx, setCarouselIdx] = useState(0);
+  const visibleFindings = data.achados;
+  const maxIdx = Math.max(0, visibleFindings.length - 3);
 
   return (
     <div className="relative w-full bg-gb-bg">
@@ -20,147 +23,87 @@ export function SectionHolderTwo({ data, onOpenVault }: SectionHolderTwoProps) {
           className="hidden sm:block w-[4px] gb-spectrum-rail absolute left-0 top-0 bottom-0 z-20"
         />
 
-        {/* SEÇÃO ACIDENTES NA BR-040 (PRF 2024–2026) — Visual, sem blocos longos de texto */}
-        <section id="transito-prf" className="py-16 sm:py-20 px-4 sm:px-10 border-b border-gb-border100">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-            <div className="lg:col-span-5 lg:pl-4">
-              <div className="inline-flex items-center gap-2 font-mono text-[12px] text-rose-600 uppercase mb-3">
-                <ShieldAlert className="w-4 h-4" />
-                <span>PRF • 2024 a 2026</span>
-              </div>
-              <h2 className="text-[32px] sm:text-[42px] font-normal leading-[1.12] tracking-[-0.022em] text-gb-navy">
-                {kpis.acidentesTrechoObra2024a2026} acidentes nos 5 km da obra
-              </h2>
-              <p className="mt-3 text-[15px] text-gb-textSecondary">
-                70,8% de todas as ocorrências da BR-040 em Valparaíso.
+        {/* CAPÍTULO 4: 12 DÚVIDAS RESPONDIDAS */}
+        <section id="duvidas" className="gb-section-lavender-fade py-16 sm:py-20 px-4 sm:px-10">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+            <div>
+              <p className="font-mono text-[12px] uppercase tracking-[0.1em] text-gb-purple mb-1">
+                04 • Tira-Dúvidas
               </p>
-              <button
-                type="button"
-                onClick={() => onOpenVault('prf')}
-                className="mt-6 inline-flex items-center gap-2 px-5 py-2.5 text-[14px] font-medium text-gb-navy bg-white border border-gb-border300 hover:border-gb-navy rounded-gbXs transition-colors"
-              >
-                <span>Detalhar por Ano</span>
-                <ArrowRight className="w-4 h-4" />
-              </button>
+              <h2 className="text-[32px] sm:text-[42px] font-normal leading-[1.1] tracking-[-0.025em] text-gb-navy">
+                12 dúvidas respondidas direto ao ponto
+              </h2>
             </div>
 
-            <div className="lg:col-span-7">
-              <div className="bg-white rounded-gbSm border border-gb-border100 p-5 sm:p-7 shadow-sm">
-                <div className="grid grid-cols-3 gap-3 pb-5 border-b border-gb-border100">
-                  <div className="p-3.5 rounded-gbXs bg-gb-bg">
-                    <p className="font-mono text-[10px] text-gb-textSubtle uppercase">Acidentes (km 0–5)</p>
-                    <p className="mt-1 text-[26px] sm:text-[32px] font-normal text-gb-navy tabular-nums leading-none">
-                      {kpis.acidentesTrechoObra2024a2026}
-                    </p>
-                  </div>
-                  <div className="p-3.5 rounded-gbXs bg-rose-50/70">
-                    <p className="font-mono text-[10px] text-rose-700 uppercase">Mortes</p>
-                    <p className="mt-1 text-[26px] sm:text-[32px] font-normal text-rose-600 tabular-nums leading-none">
-                      {kpis.mortosTrechoObra2024a2026}
-                    </p>
-                  </div>
-                  <div className="p-3.5 rounded-gbXs bg-amber-50/70">
-                    <p className="font-mono text-[10px] text-amber-900 uppercase">Feridos Graves</p>
-                    <p className="mt-1 text-[26px] sm:text-[32px] font-normal text-amber-800 tabular-nums leading-none">
-                      {kpis.feridosGravesTrechoObra2024a2026}
-                    </p>
-                  </div>
-                </div>
-
-                <div className="mt-4 space-y-2.5">
-                  {prfResumoAnual.map((yr) => {
-                    const pct = Math.min(100, Math.max(12, Math.round((yr.acidentesKm0a5 / 150) * 100)));
-                    return (
-                      <div key={yr.ano} className="grid grid-cols-12 items-center gap-2 font-mono text-[12px]">
-                        <span className="col-span-2 text-gb-navy font-semibold">{yr.ano}</span>
-                        <div className="col-span-6 h-2.5 bg-gb-border100 rounded-full overflow-hidden">
-                          <div className="h-full rounded-full bg-rose-500" style={{ width: `${pct}%` }} />
-                        </div>
-                        <span className="col-span-4 text-right text-gb-textSecondary tabular-nums">
-                          {yr.acidentesKm0a5} acid. • {yr.mortos} {yr.mortos === 1 ? 'morte' : 'mortes'}
-                        </span>
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => setCarouselIdx((p) => Math.max(0, p - 1))}
+                disabled={carouselIdx === 0}
+                className="w-10 h-10 rounded-full border border-gb-border300 bg-white flex items-center justify-center text-gb-navy disabled:opacity-35 hover:border-gb-navy"
+                aria-label="Anterior"
+              >
+                <ArrowLeft className="w-4 h-4" />
+              </button>
+              <button
+                type="button"
+                onClick={() => setCarouselIdx((p) => Math.min(maxIdx, p + 1))}
+                disabled={carouselIdx >= maxIdx}
+                className="w-10 h-10 rounded-full border border-gb-border300 bg-white flex items-center justify-center text-gb-navy disabled:opacity-35 hover:border-gb-navy"
+                aria-label="Próxima"
+              >
+                <ArrowRight className="w-4 h-4" />
+              </button>
+              <button
+                type="button"
+                onClick={() => onOpenVault('achados')}
+                className="ml-1 px-4 py-2 text-[13px] font-medium text-gb-navy bg-white border border-gb-border300 hover:border-gb-navy rounded-gbXs"
+              >
+                Ver todas →
+              </button>
             </div>
           </div>
-        </section>
 
-        {/* SEÇÃO PRAZO X CUSTO — Curva limpa, sem parágrafo redundante */}
-        <section className="py-16 sm:py-20 px-4 sm:px-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-            <div className="lg:col-span-5 lg:pl-4">
-              <div className="inline-flex items-center gap-2 font-mono text-[12px] text-gb-purple uppercase mb-3">
-                <TrendingUp className="w-4 h-4" />
-                <span>Prazo x Custo</span>
-              </div>
-              <h3 className="text-[32px] sm:text-[42px] font-normal leading-[1.12] tracking-[-0.022em] text-gb-navy">
-                3,3x o prazo inicial — e a conta segue aberta
-              </h3>
-              <p className="mt-3 text-[15px] text-gb-textSecondary">
-                Prometido para jul/2024 por R$ 33,99 mi fechados.
-              </p>
-              <button
-                type="button"
-                onClick={() => onOpenVault('despesas')}
-                className="mt-6 inline-flex items-center gap-2 px-5 py-2.5 text-[14px] font-medium text-white bg-gb-purple hover:bg-gb-purple600 rounded-gbXs transition-colors"
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+            {visibleFindings.slice(carouselIdx, carouselIdx + 3).map((ach) => (
+              <article
+                key={ach.codigo}
+                onClick={() => onSelectFinding(ach)}
+                className="group relative bg-gb-navyCase text-white rounded-gbSm p-6 flex flex-col justify-between min-h-[285px] cursor-pointer overflow-hidden border border-white/10 hover:-translate-y-1 transition-all duration-300 shadow-lg"
               >
-                <span>Ver Pagamentos</span>
-                <ArrowRight className="w-4 h-4" />
-              </button>
-            </div>
+                <div className="h-[4px] w-full gb-spectrum-horizontal absolute top-0 left-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
 
-            <div className="lg:col-span-7">
-              <div className="relative bg-white rounded-gbSm border border-gb-border100 p-5 sm:p-8 shadow-sm overflow-hidden">
-                <div className="flex items-center justify-between text-[11px] font-mono text-gb-textSubtle mb-3">
-                  <span>JUL/2023</span>
-                  <span>JUL/2024 (PRAZO)</span>
-                  <span>HOJE (SEM EMPRESA)</span>
+                <div>
+                  <div className="flex items-center justify-between gap-2 mb-3.5">
+                    <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-gb-brand200">
+                      {ach.eixoNome}
+                    </span>
+                    <span className="font-mono text-[11px] px-2 py-0.5 rounded bg-white/10 text-white/85">
+                      #{ach.ordem}/12
+                    </span>
+                  </div>
+
+                  <h3 className="text-[18px] font-medium leading-snug text-white">
+                    {ach.pergunta}
+                  </h3>
+                  <p className="mt-2 text-[14px] leading-snug text-white/80">
+                    {ach.respostaCurta}
+                  </p>
                 </div>
 
-                <svg viewBox="0 0 560 220" className="w-full h-auto overflow-visible">
-                  {[70, 175, 280, 385, 490].map((x) => (
-                    <line key={x} x1={x} y1={15} x2={x} y2={200} stroke="#eeeef2" strokeWidth="1.5" />
-                  ))}
-                  <line x1={20} y1={200} x2={540} y2={200} stroke="#d2d2db" strokeWidth="1" />
-
-                  <path
-                    d="M 30 185 C 150 175, 260 130, 500 36"
-                    fill="none"
-                    stroke="#6e56cf"
-                    strokeWidth="3.5"
-                    strokeLinecap="round"
-                  />
-
-                  <path
-                    d="M 30 55 C 160 70, 260 125, 500 172"
-                    fill="none"
-                    stroke="#179b77"
-                    strokeWidth="3.5"
-                    strokeLinecap="round"
-                  />
-
-                  <circle cx="500" cy="36" r="15" fill="#6e56cf" fillOpacity="0.18" />
-                  <circle cx="500" cy="36" r="7" fill="#6e56cf" />
-
-                  <circle cx="500" cy="172" r="15" fill="#179b77" fillOpacity="0.18" />
-                  <circle cx="500" cy="172" r="7" fill="#179b77" />
-                </svg>
-
-                <div className="mt-3 flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-gb-border100">
-                  <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gb-brand50 text-gb-purple font-mono text-[11px] font-medium">
-                    <span className="w-2 h-2 rounded-full bg-gb-purple" />
-                    +{kpis.diasAtrasoDesdePrazoOriginal} dias de atraso
-                  </span>
-                  <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 font-mono text-[11px] font-medium">
-                    <span className="w-2 h-2 rounded-full bg-emerald-600" />
-                    ~15% pendentes para concluir
-                  </span>
+                <div className="mt-5 pt-4 border-t border-white/15 flex items-end justify-between gap-2">
+                  <div>
+                    <p className="text-[30px] font-normal leading-none text-white tabular-nums">
+                      {ach.metricaDestaque}
+                    </p>
+                    <p className="mt-1.5 font-mono text-[11px] text-white/65">
+                      {ach.metricaLegenda}
+                    </p>
+                  </div>
+                  <ExternalLink className="w-4 h-4 text-gb-brand200 group-hover:text-white shrink-0 mb-1" />
                 </div>
-              </div>
-            </div>
+              </article>
+            ))}
           </div>
         </section>
       </div>

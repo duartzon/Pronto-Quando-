@@ -74,7 +74,7 @@ export function HeroShowcase({ data, onOpenVault, onSelectFinding }: HeroShowcas
               Abrir {kpis.totalDocumentosAuditados} PDFs Oficiais
             </button>
             <a
-              href="#achados-carrossel"
+              href="#duvidas"
               className="inline-flex items-center gap-2 px-6 py-3 text-[14px] font-medium text-white bg-gb-purple hover:bg-gb-purple600 rounded-gbXs transition-colors"
             >
               <span>Ver as 12 Respostas</span>

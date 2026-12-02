@@ -1,21 +1,13 @@
 'use client';
 
-import React, { useState } from 'react';
-import {
-  ArrowRight,
-  ArrowLeft,
-  Wallet,
-  Scale,
-  BarChart3,
-  ExternalLink,
-} from 'lucide-react';
+import React from 'react';
+import { ArrowRight, Clock, ShieldAlert, Wallet } from 'lucide-react';
 import type { AuditBundle, AuditFinding } from '@/types/audit';
-import { formatBRL } from '@/lib/format';
 
 interface SectionHolderOneProps {
   data: AuditBundle;
   onOpenVault: (initialTab?: 'achados' | 'documentos' | 'despesas' | 'prf') => void;
-  onSelectFinding: (finding: AuditFinding) => void;
+  onSelectFinding?: (finding: AuditFinding) => void;
 }
 
 const OFFICIAL_SOURCES_MARQUEE = [
@@ -31,10 +23,10 @@ const OFFICIAL_SOURCES_MARQUEE = [
   'CGU',
 ];
 
-export function SectionHolderOne({ data, onOpenVault, onSelectFinding }: SectionHolderOneProps) {
-  const [carouselIdx, setCarouselIdx] = useState(0);
-  const visibleFindings = data.achados;
-  const maxIdx = Math.max(0, visibleFindings.length - 3);
+export function SectionHolderOne({ data, onOpenVault }: SectionHolderOneProps) {
+  const { kpis, prfResumoAnual } = data;
+  const horasPerdidas = Math.round(kpis.diasAtrasoDesdePrazoOriginal * 0.34);
+  const diasInteirosNaFila = Math.max(1, Math.round(horasPerdidas / 24));
 
   return (
     <div className="relative w-full bg-gb-bg">
@@ -44,12 +36,12 @@ export function SectionHolderOne({ data, onOpenVault, onSelectFinding }: Section
           className="hidden sm:block w-[4px] gb-spectrum-rail absolute left-0 top-0 bottom-0 z-20"
         />
 
-        {/* Fontes Oficiais (Marquee enxuto) */}
-        <section className="py-10 px-4 sm:px-10 border-b border-gb-border100">
+        {/* Âncora de Credibilidade: Fontes Oficiais */}
+        <section className="py-8 px-4 sm:px-10 border-b border-gb-border100">
           <p className="text-center font-mono text-[11px] uppercase tracking-[0.12em] text-gb-textSubtle">
             Dados oficiais cruzados
           </p>
-          <div className="mt-4 overflow-hidden gb-mask-x">
+          <div className="mt-3 overflow-hidden gb-mask-x">
             <div className="flex w-max animate-gb-marquee-x gap-12 items-center py-1">
               {[...OFFICIAL_SOURCES_MARQUEE, ...OFFICIAL_SOURCES_MARQUEE].map((src, i) => (
                 <span
@@ -63,15 +55,121 @@ export function SectionHolderOne({ data, onOpenVault, onSelectFinding }: Section
           </div>
         </section>
 
-        {/* LINHA DO TEMPO DIRETA (9 Marcos escaneáveis em segundos, sem textos repetidos) */}
-        <section id="linha-do-tempo" className="py-16 sm:py-20 px-4 sm:px-10 border-b border-gb-border100">
+        {/* CAPÍTULO 1: IMPACTO NA SUA VIDA (Rotina + Bolso + Segurança / PRF) */}
+        <section id="impacto" className="py-16 sm:py-20 px-4 sm:px-10 border-b border-gb-border100">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
             <div>
               <p className="font-mono text-[12px] uppercase tracking-[0.1em] text-gb-purple mb-1">
-                2023 → 2026
+                01 • Impacto na Sua Vida
               </p>
-              <h2 className="text-[32px] sm:text-[44px] font-normal leading-[1.1] tracking-[-0.025em] text-gb-navy">
-                Linha do tempo da obra
+              <h2 className="text-[32px] sm:text-[42px] font-normal leading-[1.1] tracking-[-0.025em] text-gb-navy">
+                Como esse atraso impacta você
+              </h2>
+            </div>
+            <button
+              type="button"
+              onClick={() => onOpenVault('prf')}
+              className="w-fit inline-flex items-center gap-2 px-4 py-2.5 text-[13px] font-medium text-gb-navy bg-white border border-gb-border300 hover:border-gb-navy rounded-gbXs transition-colors"
+            >
+              <span>Ver Acidentes por Ano</span>
+              <ArrowRight className="w-4 h-4" />
+            </button>
+          </div>
+
+          {/* 3 Cartões de Impacto Direto no Cidadão */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <div className="relative bg-white rounded-gbSm border border-gb-border200 p-6 shadow-sm overflow-hidden">
+              <div className="h-[4px] w-full bg-gb-purple absolute top-0 left-0" />
+              <div className="inline-flex items-center gap-2 font-mono text-[11px] uppercase text-gb-purple mb-3">
+                <Clock className="w-4 h-4" />
+                <span>Na sua rotina</span>
+              </div>
+              <p className="text-[30px] sm:text-[34px] font-normal text-gb-navy leading-none tabular-nums">
+                +{horasPerdidas} horas na fila
+              </p>
+              <p className="mt-1 font-mono text-[12px] text-gb-purple font-medium">
+                Quase {diasInteirosNaFila} dias inteiros parado
+              </p>
+              <p className="mt-3 text-[14px] text-gb-textSecondary leading-snug">
+                Quem perde só 30 min por dia útil no gargalo desde jul/2024 já ficou {diasInteirosNaFila} dias inteiros preso no trânsito.
+              </p>
+            </div>
+
+            <div className="relative bg-white rounded-gbSm border border-gb-border200 p-6 shadow-sm overflow-hidden">
+              <div className="h-[4px] w-full bg-amber-500 absolute top-0 left-0" />
+              <div className="inline-flex items-center gap-2 font-mono text-[11px] uppercase text-amber-800 mb-3">
+                <Wallet className="w-4 h-4" />
+                <span>No seu bolso</span>
+              </div>
+              <p className="text-[30px] sm:text-[34px] font-normal text-gb-navy leading-none tabular-nums">
+                ~R$ 530 por família
+              </p>
+              <p className="mt-1 font-mono text-[12px] text-amber-800 font-medium">
+                + combustível extra toda semana
+              </p>
+              <p className="mt-3 text-[14px] text-gb-textSecondary leading-snug">
+                Mais gasolina gasta dando volta em retornos distantes, enquanto R$ 35 mi em impostos seguem sem liberar a pista.
+              </p>
+            </div>
+
+            <div className="relative bg-white rounded-gbSm border border-gb-border200 p-6 shadow-sm overflow-hidden">
+              <div className="h-[4px] w-full bg-rose-500 absolute top-0 left-0" />
+              <div className="inline-flex items-center gap-2 font-mono text-[11px] uppercase text-rose-600 mb-3">
+                <ShieldAlert className="w-4 h-4" />
+                <span>Na sua segurança</span>
+              </div>
+              <p className="text-[30px] sm:text-[34px] font-normal text-gb-navy leading-none tabular-nums">
+                1 batida a cada 3 dias
+              </p>
+              <p className="mt-1 font-mono text-[12px] text-rose-600 font-medium">
+                {kpis.acidentesTrechoObra2024a2026} acidentes • {kpis.mortosTrechoObra2024a2026} mortes • {kpis.feridosGravesTrechoObra2024a2026} graves
+              </p>
+              <p className="mt-3 text-[14px] text-gb-textSecondary leading-snug">
+                70,8% das ocorrências da BR-040 em Valparaíso aconteceram nos 5 km ao redor da obra (PRF 2024–2026).
+              </p>
+            </div>
+          </div>
+
+          {/* Raio-X PRF integrado no mesmo tema */}
+          <div className="mt-5 bg-white rounded-gbSm border border-gb-border100 p-5 sm:p-6 shadow-sm">
+            <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-gb-border100">
+              <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-rose-600 font-semibold">
+                Acidentes nos 5 km da obra por ano (Polícia Rodoviária Federal)
+              </span>
+              <span className="font-mono text-[11px] text-gb-textSubtle">
+                km 0 a 5 da BR-040 • Valparaíso de Goiás
+              </span>
+            </div>
+            <div className="mt-4 grid grid-cols-1 md:grid-cols-3 gap-4">
+              {prfResumoAnual.map((yr) => {
+                const pct = Math.min(100, Math.max(12, Math.round((yr.acidentesKm0a5 / 150) * 100)));
+                return (
+                  <div key={yr.ano} className="space-y-1.5">
+                    <div className="flex items-center justify-between font-mono text-[12px]">
+                      <span className="font-semibold text-gb-navy">{yr.ano}</span>
+                      <span className="text-gb-textSecondary tabular-nums">
+                        {yr.acidentesKm0a5} acid. • <strong className="text-rose-600">{yr.mortos}</strong> {yr.mortos === 1 ? 'morte' : 'mortes'}
+                      </span>
+                    </div>
+                    <div className="h-2 bg-gb-border100 rounded-full overflow-hidden">
+                      <div className="h-full rounded-full bg-rose-500" style={{ width: `${pct}%` }} />
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+
+        {/* CAPÍTULO 2: A HISTÓRIA DA OBRA (Linha do Tempo + Promessa x Realidade) */}
+        <section id="historia" className="py-16 sm:py-20 px-4 sm:px-10">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+            <div>
+              <p className="font-mono text-[12px] uppercase tracking-[0.1em] text-gb-purple mb-1">
+                02 • A História da Obra (2023 → 2026)
+              </p>
+              <h2 className="text-[32px] sm:text-[42px] font-normal leading-[1.1] tracking-[-0.025em] text-gb-navy">
+                Linha do tempo e promessas
               </h2>
             </div>
             <button
@@ -79,10 +177,11 @@ export function SectionHolderOne({ data, onOpenVault, onSelectFinding }: Section
               onClick={() => onOpenVault('documentos')}
               className="w-fit px-4 py-2.5 text-[13px] font-medium text-gb-navy bg-white border border-gb-border300 hover:border-gb-navy rounded-gbXs transition-colors"
             >
-              Ver os 43 PDFs →
+              Ver os {kpis.totalDocumentosAuditados} PDFs →
             </button>
           </div>
 
+          {/* 9 Marcos Cronológicos */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
             {data.linhaDoTempo.map((ev, i) => (
               <button
@@ -92,7 +191,7 @@ export function SectionHolderOne({ data, onOpenVault, onSelectFinding }: Section
                 className="group text-left bg-white rounded-gbSm border border-gb-border100 hover:border-gb-purple p-5 shadow-sm transition-all flex flex-col justify-between"
               >
                 <div>
-                  <div className="flex items-center justify-between gap-2 mb-2.5">
+                  <div className="flex items-center justify-between gap-2 mb-2">
                     <span className="font-mono text-[12px] font-semibold text-gb-purple">
                       {String(i + 1).padStart(2, '0')} • {ev.data}
                     </span>
@@ -112,237 +211,39 @@ export function SectionHolderOne({ data, onOpenVault, onSelectFinding }: Section
               </button>
             ))}
           </div>
-        </section>
 
-        {/* SPLIT 1: CAIXA & ORÇAMENTO (Máx 1 frase curta no texto) */}
-        <section id="pilar-orcamento" className="py-16 sm:py-20 px-4 sm:px-10 border-b border-gb-border100">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-            <div className="lg:col-span-5 lg:pl-4">
-              <div className="inline-flex items-center gap-2 font-mono text-[12px] text-gb-purple uppercase mb-3">
-                <Wallet className="w-4 h-4" />
-                <span>Caixa da Prefeitura</span>
-              </div>
-              <h3 className="text-[32px] sm:text-[42px] font-normal leading-[1.15] tracking-[-0.02em] text-gb-navy">
-                Só R$ 1,20 milhão livre no fim de 2024
-              </h3>
-              <p className="mt-3 text-[15px] text-gb-textSecondary">
-                Sem dinheiro livre na troca de prefeito, a obra parou em abril de 2025.
-              </p>
-              <button
-                type="button"
-                onClick={() => onOpenVault('despesas')}
-                className="mt-6 inline-flex items-center gap-2 px-5 py-2.5 text-[14px] font-medium text-white bg-gb-purple hover:bg-gb-purple600 rounded-gbXs transition-colors"
-              >
-                <span>Ver Pagamentos</span>
-                <ArrowRight className="w-4 h-4" />
-              </button>
-            </div>
-
-            <div className="lg:col-span-7">
-              <div className="gb-feature-mesh-a rounded-gbSm p-5 sm:p-7">
-                <div className="bg-white rounded-gbSm shadow-gbCard p-5 border border-gb-border100">
-                  <p className="text-[14px] font-semibold text-gb-navy pb-3 border-b border-gb-border100">
-                    Dinheiro livre no caixa da Prefeitura (Tesouro Nacional)
-                  </p>
-                  <div className="mt-4 space-y-2.5">
-                    {data.siconfiSerie.slice(-5).map((s) => {
-                      const w = Math.min(100, Math.max(8, Math.round((s.caixaLiquidoLivreReais / 15_000_000) * 100)));
-                      return (
-                        <div key={s.periodo} className="grid grid-cols-12 items-center gap-2 text-[12px] font-mono">
-                          <span className="col-span-3 text-gb-textSecondary">{s.periodo}</span>
-                          <div className="col-span-5 h-2.5 bg-gb-border100 rounded-full overflow-hidden">
-                            <div
-                              className={`h-full rounded-full ${
-                                s.periodo.includes('Dez/2024') ? 'bg-rose-500' : 'bg-gb-purple'
-                              }`}
-                              style={{ width: `${w}%` }}
-                            />
-                          </div>
-                          <span className="col-span-4 text-right tabular-nums text-gb-navy font-medium">
-                            {formatBRL(s.caixaLiquidoLivreReais)}
-                          </span>
-                        </div>
-                      );
-                    })}
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* SPLIT 2: FALHAS NOS DOCUMENTOS (Tabela direta de 5 linhas curtas) */}
-        <section id="pilar-rito" className="py-16 sm:py-20 px-4 sm:px-10 border-b border-gb-border100">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-            <div className="lg:col-span-5 lg:pl-4">
-              <div className="inline-flex items-center gap-2 font-mono text-[12px] text-gb-purple uppercase mb-3">
-                <Scale className="w-4 h-4" />
-                <span>Contratos e Prazos</span>
-              </div>
-              <h3 className="text-[32px] sm:text-[42px] font-normal leading-[1.15] tracking-[-0.02em] text-gb-navy">
-                5 pontos críticos nos documentos oficiais
-              </h3>
-              <p className="mt-3 text-[15px] text-gb-textSecondary">
-                Tudo comprovado nos PDFs assinados pela própria Prefeitura.
-              </p>
-              <button
-                type="button"
-                onClick={() => onOpenVault('documentos')}
-                className="mt-6 inline-flex items-center gap-2 px-5 py-2.5 text-[14px] font-medium text-white bg-gb-purple hover:bg-gb-purple600 rounded-gbXs transition-colors"
-              >
-                <span>Abrir Contratos</span>
-                <ArrowRight className="w-4 h-4" />
-              </button>
-            </div>
-
-            <div className="lg:col-span-7">
-              <div className="gb-feature-mesh-b rounded-gbSm p-5 sm:p-7">
-                <div className="bg-[#141729] text-white rounded-gbSm shadow-2xl border border-white/10 overflow-hidden text-[13px]">
-                  <div className="px-4 py-2.5 bg-[#1c2038] border-b border-white/10 flex items-center gap-1.5">
-                    <span className="w-2.5 h-2.5 rounded-full bg-rose-400" />
-                    <span className="w-2.5 h-2.5 rounded-full bg-amber-400" />
-                    <span className="w-2.5 h-2.5 rounded-full bg-emerald-400" />
-                    <span className="ml-2 font-mono text-[11px] text-white/60">Resumo dos Autos</span>
-                  </div>
-                  <div className="divide-y divide-white/10">
-                    {[
-                      ['Projeto inicial', 'Licitado sem projeto pronto'],
-                      ['Orçamento do edital', 'Citou lei vencida de 2021'],
-                      ['Escolha da empresa', '+R$ 2,11 mi acima da concorrente'],
-                      ['2ª Prorrogação', 'Out/2025 no papel ≠ Jan/2026 no site'],
-                      ['Passarela extra', 'R$ 116 mil sem licitação • Fiscal "."'],
-                    ].map(([k, v]) => (
-                      <div key={k} className="grid grid-cols-12 px-4 py-3 gap-2 items-center">
-                        <span className="col-span-5 font-mono text-[12px] text-white/60">{k}</span>
-                        <span className="col-span-7 font-medium text-white">{v}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* SPLIT 3: DIVISÃO DO DINHEIRO NA OBRA */}
-        <section id="pilar-engenharia" className="py-16 sm:py-20 px-4 sm:px-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-            <div className="lg:col-span-5 lg:pl-4">
-              <div className="inline-flex items-center gap-2 font-mono text-[12px] text-gb-purple uppercase mb-3">
-                <BarChart3 className="w-4 h-4" />
-                <span>Etapas da Obra</span>
-              </div>
-              <h3 className="text-[32px] sm:text-[42px] font-normal leading-[1.15] tracking-[-0.02em] text-gb-navy">
-                74,5% nas vigas e muros. Travou no asfalto.
-              </h3>
-              <p className="mt-3 text-[15px] text-gb-textSecondary">
-                A parte mais cara veio antes; asfaltar e sinalizar ficaram pendentes.
-              </p>
-            </div>
-
-            <div className="lg:col-span-7">
-              <div className="gb-feature-mesh-c rounded-gbSm p-5 sm:p-7">
-                <div className="bg-white rounded-gbSm shadow-gbCard p-5 border border-gb-border100 space-y-3">
-                  {[
-                    { label: 'Vigas, pilares e fundações', val: 'R$ 16,66 mi', pct: 49.0, color: 'bg-gb-purple' },
-                    { label: 'Rampas e muros laterais', val: 'R$ 8,66 mi', pct: 25.5, color: 'bg-indigo-500' },
-                    { label: 'Asfalto e pistas (inacabado)', val: 'R$ 4,86 mi', pct: 14.3, color: 'bg-amber-500' },
-                    { label: 'Canteiro, projetos e sinalização', val: 'R$ 3,81 mi', pct: 11.2, color: 'bg-teal-600' },
-                  ].map((it) => (
-                    <div key={it.label}>
-                      <div className="flex justify-between text-[13px] mb-1">
-                        <span className="font-medium text-gb-navy">{it.label}</span>
-                        <span className="font-mono text-gb-textSecondary tabular-nums">
-                          {it.val} ({it.pct.toFixed(1).replace('.', ',')}%)
-                        </span>
-                      </div>
-                      <div className="w-full h-2.5 bg-gb-border100 rounded-full overflow-hidden">
-                        <div className={`h-full rounded-full ${it.color}`} style={{ width: `${Math.max(8, it.pct * 1.8)}%` }} />
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* CARROSSEL DAS 12 DÚVIDAS (Cards limpos, diretos e rápidos) */}
-        <section id="achados-carrossel" className="gb-section-lavender-fade py-20 px-4 sm:px-10">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
-            <h2 className="text-[32px] sm:text-[44px] font-normal leading-[1.1] tracking-[-0.025em] text-gb-navy">
-              12 dúvidas respondidas direto ao ponto
-            </h2>
-
-            <div className="flex items-center gap-2">
-              <button
-                type="button"
-                onClick={() => setCarouselIdx((p) => Math.max(0, p - 1))}
-                disabled={carouselIdx === 0}
-                className="w-10 h-10 rounded-full border border-gb-border300 bg-white flex items-center justify-center text-gb-navy disabled:opacity-35 hover:border-gb-navy"
-                aria-label="Anterior"
-              >
-                <ArrowLeft className="w-4 h-4" />
-              </button>
-              <button
-                type="button"
-                onClick={() => setCarouselIdx((p) => Math.min(maxIdx, p + 1))}
-                disabled={carouselIdx >= maxIdx}
-                className="w-10 h-10 rounded-full border border-gb-border300 bg-white flex items-center justify-center text-gb-navy disabled:opacity-35 hover:border-gb-navy"
-                aria-label="Próxima"
-              >
-                <ArrowRight className="w-4 h-4" />
-              </button>
-              <button
-                type="button"
-                onClick={() => onOpenVault('achados')}
-                className="ml-1 px-4 py-2 text-[13px] font-medium text-gb-navy bg-white border border-gb-border300 hover:border-gb-navy rounded-gbXs"
-              >
-                Ver todas →
-              </button>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-            {visibleFindings.slice(carouselIdx, carouselIdx + 3).map((ach) => (
-              <article
-                key={ach.codigo}
-                onClick={() => onSelectFinding(ach)}
-                className="group relative bg-gb-navyCase text-white rounded-gbSm p-6 flex flex-col justify-between min-h-[300px] cursor-pointer overflow-hidden border border-white/10 hover:-translate-y-1 transition-all duration-300 shadow-lg"
-              >
-                <div className="h-[4px] w-full gb-spectrum-horizontal absolute top-0 left-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-
-                <div>
-                  <div className="flex items-center justify-between gap-2 mb-4">
-                    <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-gb-brand200">
-                      {ach.eixoNome}
-                    </span>
-                    <span className="font-mono text-[11px] px-2 py-0.5 rounded bg-white/10 text-white/85">
-                      #{ach.ordem}/12
-                    </span>
-                  </div>
-
-                  <h3 className="text-[18px] font-medium leading-snug text-white">
-                    {ach.pergunta}
-                  </h3>
-                  <p className="mt-2 text-[14px] leading-snug text-white/80">
-                    {ach.respostaCurta}
-                  </p>
-                </div>
-
-                <div className="mt-6 pt-4 border-t border-white/15 flex items-end justify-between gap-2">
+          {/* Promessa x Realidade integrada ao capítulo histórico */}
+          <div className="mt-10 pt-8 border-t border-gb-border100">
+            <p className="font-mono text-[12px] uppercase tracking-[0.08em] text-gb-purple mb-4">
+              Promessa oficial x o que aconteceu nos documentos
+            </p>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              {data.memoriaPublicaCitacoes.map((item) => (
+                <div
+                  key={item.id}
+                  className="bg-gb-navy text-white rounded-gbSm p-5 flex flex-col justify-between border border-white/10"
+                >
                   <div>
-                    <p className="text-[32px] font-normal leading-none text-white tabular-nums">
-                      {ach.metricaDestaque}
+                    <div className="flex items-center justify-between gap-2 text-[11px] font-mono text-gb-tealSoft">
+                      <span>{item.dataDeclaracao}</span>
+                      <span className="text-white/60">{item.autorCargo}</span>
+                    </div>
+                    <p className="mt-2.5 text-[15px] font-medium text-white leading-snug">
+                      “{item.citacaoResumo}”
                     </p>
-                    <p className="mt-1.5 font-mono text-[11px] text-white/65">
-                      {ach.metricaLegenda}
-                    </p>
+                    <div className="mt-3 p-3 rounded-gbXs bg-black/25 border border-white/10 text-[13px] text-amber-200 leading-snug">
+                      <span className="font-mono text-[10px] uppercase tracking-wider text-white/60 block mb-0.5">
+                        Nos documentos:
+                      </span>
+                      {item.confrontoFactual}
+                    </div>
                   </div>
-                  <ExternalLink className="w-4 h-4 text-gb-brand200 group-hover:text-white shrink-0 mb-1" />
+                  <p className="mt-3 pt-2.5 border-t border-white/10 font-mono text-[11px] text-white/55">
+                    Fonte: {item.fontePublica}
+                  </p>
                 </div>
-              </article>
-            ))}
+              ))}
+            </div>
           </div>
         </section>
       </div>

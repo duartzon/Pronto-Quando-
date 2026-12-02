@@ -21,13 +21,13 @@ export function NavbarAndBanner({ kpis, onOpenVault }: NavbarProps) {
           <span className="font-semibold">+{kpis.diasAtrasoDesdePrazoOriginal} dias de atraso</span>
           <span className="opacity-60">•</span>
           <span>Sem empresa definida para os 15% finais</span>
-          <a href="#linha-do-tempo" className="underline underline-offset-4 font-medium hover:text-gb-brand100">
+          <a href="#historia" className="underline underline-offset-4 font-medium hover:text-gb-brand100">
             Ver linha do tempo →
           </a>
         </p>
       </div>
 
-      {/* Navbar limpa, direta, zero excesso de menus */}
+      {/* Navbar limpa, direta, na ordem exata de leitura da página */}
       <header className="sticky top-0 z-50 w-full bg-white/95 backdrop-blur-[60px] border-b border-gb-border200">
         <div className="max-w-gb mx-auto px-4 sm:px-8 h-[76px] flex items-center justify-between gap-4">
           <div className="flex items-center gap-7">
@@ -36,22 +36,22 @@ export function NavbarAndBanner({ kpis, onOpenVault }: NavbarProps) {
             </a>
 
             <nav className="hidden lg:flex items-center gap-6 text-[14px] text-gb-textPrimary whitespace-nowrap">
-              <a href="#linha-do-tempo" className="py-2 hover:text-gb-purple transition-colors">
-                Linha do Tempo
-              </a>
-              <a href="#execucao-financeira" className="py-2 hover:text-gb-purple transition-colors">
-                Gastos
-              </a>
-              <a href="#achados-carrossel" className="py-2 hover:text-gb-purple transition-colors">
-                12 Dúvidas
-              </a>
-              <a href="#impacto-cidadao" className="py-2 hover:text-gb-purple transition-colors">
+              <a href="#impacto" className="py-2 hover:text-gb-purple transition-colors">
                 Impacto
+              </a>
+              <a href="#historia" className="py-2 hover:text-gb-purple transition-colors">
+                História
+              </a>
+              <a href="#dinheiro" className="py-2 hover:text-gb-purple transition-colors">
+                Dinheiro
+              </a>
+              <a href="#duvidas" className="py-2 hover:text-gb-purple transition-colors">
+                12 Dúvidas
               </a>
               <a href="#conclusao" className="py-2 hover:text-gb-purple transition-colors">
                 Conclusão
               </a>
-              <a href="#gerador-lai" className="py-2 hover:text-gb-purple transition-colors">
+              <a href="#cobrar" className="py-2 hover:text-gb-purple transition-colors">
                 Cobrar
               </a>
             </nav>
@@ -97,12 +97,12 @@ export function NavbarAndBanner({ kpis, onOpenVault }: NavbarProps) {
         {mobileOpen && (
           <div className="lg:hidden bg-white border-b border-gb-border200 px-6 py-4 space-y-3">
             <div className="flex flex-col space-y-2 text-[15px] text-gb-navy">
-              <a href="#linha-do-tempo" onClick={() => setMobileOpen(false)} className="py-1">Linha do Tempo</a>
-              <a href="#execucao-financeira" onClick={() => setMobileOpen(false)} className="py-1">Gastos</a>
-              <a href="#achados-carrossel" onClick={() => setMobileOpen(false)} className="py-1">12 Dúvidas</a>
-              <a href="#impacto-cidadao" onClick={() => setMobileOpen(false)} className="py-1">Impacto</a>
+              <a href="#impacto" onClick={() => setMobileOpen(false)} className="py-1">Impacto</a>
+              <a href="#historia" onClick={() => setMobileOpen(false)} className="py-1">História</a>
+              <a href="#dinheiro" onClick={() => setMobileOpen(false)} className="py-1">Dinheiro</a>
+              <a href="#duvidas" onClick={() => setMobileOpen(false)} className="py-1">12 Dúvidas</a>
               <a href="#conclusao" onClick={() => setMobileOpen(false)} className="py-1">Conclusão</a>
-              <a href="#gerador-lai" onClick={() => setMobileOpen(false)} className="py-1">Cobrar</a>
+              <a href="#cobrar" onClick={() => setMobileOpen(false)} className="py-1">Cobrar</a>
             </div>
             <div className="pt-2 grid grid-cols-2 gap-2">
               <button
