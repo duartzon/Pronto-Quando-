@@ -22,15 +22,30 @@ export function HeroShowcase({ data, onOpenVault, onSelectFinding }: HeroShowcas
   return (
     <section className="w-full bg-gb-bg pt-12 md:pt-16 pb-8">
       <div className="max-w-gb mx-auto px-4 sm:px-8">
-        {/* Topo editorial: "3 ANOS" em Agrave Pro 400 + "Dois governos." menor + "Pronto quando?" em fita plástica holográfica */}
-        <div className="max-w-[860px] mx-auto text-center pt-3 sm:pt-5">
+        {/* Topo editorial: "3 ANOS" em Agrave Pro 700 circulado à mão + "Dois governos." + "Pronto quando?" em fita plástica holográfica */}
+        <div className="max-w-[860px] mx-auto text-center pt-5 sm:pt-7">
           <h1 className="inline-flex flex-col items-center">
             <span className="relative inline-flex flex-col items-start sm:block">
-              {/* Anotação manuscrita em Agrave Pro Regular 400, menor e sem sublinhado */}
+              {/* Anotação manuscrita em Agrave Pro 700 com círculo imperfeito desenhado à mão na mesma cor */}
               <span
-                className="font-pen pq-pen-red inline-block w-fit sm:absolute sm:-top-5 md:-top-6 sm:-left-5 md:-left-8 text-[18px] sm:text-[21px] md:text-[24px] font-normal leading-none tracking-[0.02em] -rotate-[12deg] origin-bottom-left sm:origin-center select-none mb-1.5 sm:mb-0"
+                className="font-pen pq-pen-red relative inline-block w-fit sm:absolute sm:-top-7 md:-top-8 sm:-left-6 md:-left-10 px-2.5 py-1 text-[18px] sm:text-[21px] md:text-[24px] font-bold leading-none tracking-[0.02em] -rotate-[12deg] origin-bottom-left sm:origin-center select-none mb-2 sm:mb-0"
               >
-                3 ANOS
+                <span className="relative z-10">3 ANOS</span>
+                <svg
+                  viewBox="0 0 132 56"
+                  preserveAspectRatio="none"
+                  className="pointer-events-none absolute -inset-x-2 -inset-y-1.5 w-[calc(100%+16px)] h-[calc(100%+12px)] text-current overflow-visible"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M16 14C34 5 88 3 114 13C128 19 130 34 118 43C101 54 42 54 17 44C4 39 2 24 12 15C20 8 36 7 49 9"
+                    stroke="currentColor"
+                    strokeWidth="2.2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
               </span>
 
               <span className="block text-[32px] sm:text-[42px] lg:text-[48px] font-normal leading-[1.08] tracking-[-0.028em] text-gb-navy">
