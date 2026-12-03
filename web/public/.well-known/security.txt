@@ -1,0 +1,4 @@
+Contact: https://pronto-quando.vercel.app/#cobrar
+Preferred-Languages: pt-BR, en
+Canonical: https://pronto-quando.vercel.app/.well-known/security.txt
+Expires: 2027-12-03T23:59:59Z
