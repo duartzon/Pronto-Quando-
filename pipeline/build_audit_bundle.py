@@ -750,15 +750,23 @@ Pela Lei de Acesso à Informação (12.527/2011), solicito em PDF sobre os Contr
     (WEB_SRC_DATA / "audit_bundle.json").write_text(json_str, encoding="utf-8")
     (WEB_PUB_DATA / "audit_bundle.json").write_text(json_str, encoding="utf-8")
 
+    def sanitizar_celula_csv(valor):
+        if isinstance(valor, str) and valor and valor[0] in ("=", "+", "-", "@", "\t", "\r"):
+            return "'" + valor
+        return valor
+
+    def sanitizar_linha_csv(linha):
+        return {k: sanitizar_celula_csv(v) for k, v in linha.items()}
+
     with open(WEB_PUB_DATA / "documentos_sha256.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=["id", "instrumento", "categoria", "titulo", "paginas", "tamanhoBytes", "sha256", "urlPublicaBase"])
         w.writeheader()
-        w.writerows(docs_list)
+        w.writerows([sanitizar_linha_csv(r) for r in docs_list])
 
     with open(WEB_PUB_DATA / "pagamentos_empenhos_cmt.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=["data", "competencia", "movimento", "empenho", "ficha", "fornecedor", "valorReais", "tag", "descricao"])
         w.writeheader()
-        w.writerows(sorted(despesas_cmt_clean, key=lambda x: x["data"]))
+        w.writerows([sanitizar_linha_csv(r) for r in sorted(despesas_cmt_clean, key=lambda x: x["data"])])
 
     con.close()
     print(f"Bundle enxuto gerado! Dias de atraso={dias_atraso}", flush=True)
