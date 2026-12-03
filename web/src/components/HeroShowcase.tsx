@@ -219,29 +219,38 @@ export function HeroShowcase({ data, onOpenVault, onSelectFinding }: HeroShowcas
                   </div>
                 </div>
 
-                <div className="h-[145px] sm:h-[160px] w-full bg-gb-bg/70 rounded-gbXs border border-gb-border100 p-3 sm:p-4 flex items-end gap-1 sm:gap-2">
-                  {chartPoints.map((m, idx) => {
-                    const pct = Math.max(6, Math.round((m.pagoAcumuladoReais / kpis.contratadoPrincipalReais) * 100));
-                    const showMobileLabel = idx === 0 || idx === chartPoints.length - 1 || idx % 3 === 0;
-                    return (
-                      <div key={m.competencia} className="flex-1 flex flex-col items-center gap-1.5 h-full justify-end min-w-0">
-                        <div className="w-full bg-gb-brand100/70 rounded-t flex items-end h-[95px] sm:h-[105px]">
-                          <div
-                            className="w-full rounded-t bg-gradient-to-t from-gb-purple to-teal-400"
-                            style={{ height: `${pct}%` }}
-                            title={`${m.label}: ${formatBRL(m.pagoAcumuladoReais)}`}
-                          />
+                <div className="w-full bg-gb-bg/70 rounded-gbXs border border-gb-border100 p-3 sm:p-4">
+                  <div className="h-[100px] sm:h-[112px] flex items-end gap-1.5 sm:gap-2">
+                    {chartPoints.map((m) => {
+                      const pct = Math.max(6, Math.round((m.pagoAcumuladoReais / kpis.contratadoPrincipalReais) * 100));
+                      return (
+                        <div key={m.competencia} className="flex-1 h-full flex flex-col justify-end min-w-0">
+                          <div className="w-full bg-gb-brand100/70 rounded-t flex items-end h-[96px] sm:h-[104px]">
+                            <div
+                              className="w-full rounded-t bg-gradient-to-t from-gb-purple to-teal-400"
+                              style={{ height: `${pct}%` }}
+                              title={`${m.label}: ${formatBRL(m.pagoAcumuladoReais)}`}
+                            />
+                          </div>
                         </div>
-                        <span
-                          className={`font-mono text-[9px] sm:text-[10px] text-gb-textSubtle tabular-nums whitespace-nowrap ${
-                            showMobileLabel ? 'block' : 'hidden sm:block'
-                          }`}
-                        >
-                          {m.label}
-                        </span>
-                      </div>
-                    );
-                  })}
+                      );
+                    })}
+                  </div>
+
+                  {/* Eixo X: 4 marcos limpos no mobile, todos os pontos no desktop */}
+                  <div className="mt-2 flex sm:hidden items-center justify-between font-mono text-[10px] text-gb-textSubtle tabular-nums">
+                    <span>{chartPoints[0]?.label}</span>
+                    <span>{chartPoints[Math.floor(chartPoints.length / 3)]?.label}</span>
+                    <span>{chartPoints[Math.floor((chartPoints.length * 2) / 3)]?.label}</span>
+                    <span>{chartPoints[chartPoints.length - 1]?.label}</span>
+                  </div>
+                  <div className="mt-2 hidden sm:flex items-center gap-2">
+                    {chartPoints.map((m) => (
+                      <span key={m.competencia} className="flex-1 text-center font-mono text-[10px] text-gb-textSubtle tabular-nums">
+                        {m.label}
+                      </span>
+                    ))}
+                  </div>
                 </div>
               </div>
             )}
