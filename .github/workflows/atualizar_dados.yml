@@ -7,22 +7,24 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   atualizar-dados:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - name: Baixar repositório
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
       - name: Configurar Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: '3.12'
 
       - name: Instalar dependências Python
-        run: pip install pypdf
+        run: pip install -r pipeline/requirements.txt
 
       - name: Coletar despesas municipais e SICONFI
         run: python pipeline/collect_despesas_siconfi.py
