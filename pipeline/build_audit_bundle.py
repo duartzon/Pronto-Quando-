@@ -608,16 +608,16 @@ def main():
         },
         {
             "id": "TL-09",
-            "data": "Nov/2026",
-            "dataISO": "2026-11-18",
+            "data": "Nov–Dez/2026",
+            "dataISO": "2026-12-03",
             "esfera": "FEDERAL",
             "fase": "Hoje",
-            "titulo": "DNIT encerra contrato aos 85% para trocar empresa",
-            "resumo": "Falta asfaltar e sinalizar. Nova data segue indefinida.",
-            "valorDestaque": "Sem data",
+            "titulo": "Distrato aos 85% e meta parcial para 15/12/2026",
+            "resumo": "Imprimação e asfalto em curso para liberar só a parte superior; obra completa segue sem data.",
+            "valorDestaque": "15/12 (parcial)",
             "statusTag": "PONTO DE ATENÇÃO",
             "provaDocId": None,
-            "provaTitulo": "Saída da construtora",
+            "provaTitulo": "Comunicados DNIT (Nov–Dez/2026)",
         },
     ]
 
@@ -663,6 +663,8 @@ Pela Lei de Acesso à Informação (12.527/2011), solicito em PDF sobre os Contr
             ),
         )
 
+    dias_atraso = max(867, (date.today() - date(2024, 7, 17)).days)
+
     memoria_citacoes = [
         {
             "id": "MQ-01",
@@ -670,7 +672,7 @@ Pela Lei de Acesso à Informação (12.527/2011), solicito em PDF sobre os Contr
             "autorCargo": "Promessa inicial",
             "orgao": "Contrato 100.137/2023",
             "citacaoResumo": "Entregar o viaduto 100% pronto em 12 meses (julho de 2024).",
-            "confrontoFactual": "Passaram-se mais de 3 anos (+867 dias além do prazo) e a pista segue fechada.",
+            "confrontoFactual": f"Passaram-se mais de 3 anos (+{dias_atraso} dias além do prazo) e a entrega total segue pendente.",
             "fontePublica": "Cláusula 5.1 do Contrato",
         },
         {
@@ -688,14 +690,12 @@ Pela Lei de Acesso à Informação (12.527/2011), solicito em PDF sobre os Contr
             "autorCargo": "Previsão de abertura",
             "orgao": "DNIT",
             "citacaoResumo": "Liberar os carros por cima do viaduto entre setembro e outubro de 2026.",
-            "confrontoFactual": "Em novembro de 2026 o contrato foi encerrado aos 85% para procurar outra construtora.",
-            "fontePublica": "Comunicados DNIT (Nov/2026)",
+            "confrontoFactual": "Outubro passou sem abertura; após distrato aos 85%, o DNIT agora promete só a parte superior + retorno provisório para 15/12/2026.",
+            "fontePublica": "Comunicados DNIT (Nov–Dez/2026)",
         },
     ]
 
     con.commit()
-
-    dias_atraso = (date(2026, 12, 1) - date(2024, 7, 17)).days
     res_cmt = desp_sic["resumo_cmt_municipal"]
     trecho_prf = prf_fed["resumo_trecho_obra_km0_5"]
 

@@ -20,7 +20,7 @@ export function NavbarAndBanner({ kpis, onOpenVault }: NavbarProps) {
         <p className="flex flex-wrap items-center justify-center gap-x-2 gap-y-0.5">
           <span className="font-semibold">+{kpis.diasAtrasoDesdePrazoOriginal} dias de atraso</span>
           <span className="hidden sm:inline opacity-60">•</span>
-          <span>Sem empresa definida para os 15% finais</span>
+          <span>Liberação parcial prevista para 15/12/2026</span>
           <a href="#historia" className="underline underline-offset-4 font-medium hover:text-gb-brand100">
             Ver linha do tempo →
           </a>

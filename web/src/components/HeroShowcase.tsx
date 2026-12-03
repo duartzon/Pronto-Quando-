@@ -126,7 +126,7 @@ export function HeroShowcase({ data, onOpenVault, onSelectFinding }: HeroShowcas
                     Viaduto BR-040 (km 2+300 • Shopping Sul)
                   </span>
                   <span className="px-2.5 py-1 rounded-full text-[11px] sm:text-[12px] font-mono bg-amber-100 text-amber-900 font-medium">
-                    85% concluído • Sem construtora atual
+                    85% concluído • Meta parcial: 15/12
                   </span>
                 </div>
 
@@ -136,7 +136,7 @@ export function HeroShowcase({ data, onOpenVault, onSelectFinding }: HeroShowcas
                       label: 'PRAZO DE ENTREGA',
                       promised: 'Combinado: 17/07/2024 (1 ano)',
                       real: `+${kpis.diasAtrasoDesdePrazoOriginal} dias de atraso`,
-                      highlight: 'Sem nova data',
+                      highlight: 'Meta parcial: 15/12',
                     },
                     {
                       label: 'ESCOLHA DA EMPRESA',

@@ -70,10 +70,10 @@ export function BottomSections({ data, onOpenVault }: BottomSectionsProps) {
                   02 • Situação hoje
                 </span>
                 <h3 className="mt-1.5 text-[17px] sm:text-[18px] font-medium text-white leading-snug">
-                  Parada nos 85%, sem empresa e sem prazo
+                  85% concluídos; entrega total segue sem prazo
                 </h3>
                 <p className="mt-2 text-[14px] sm:text-[13px] text-white/80 leading-relaxed">
-                  Consumiu R$ 23,05 mi municipais e passou ao DNIT (+R$ 12 mi), mas a construtora saiu faltando ~15% (asfalto e sinalização).
+                  Consumiu R$ 23,05 mi municipais + R$ 12 mi do PAC. DNIT prevê liberar só a parte superior em 15/12/2026, mas passagens inferiores seguem pendentes.
                 </p>
               </div>
 

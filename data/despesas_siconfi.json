@@ -1,5 +1,5 @@
 {
-  "coletado_em": "2026-11-27T13:32:42.665295+00:00",
+  "coletado_em": "2026-12-03T17:05:02.483328+00:00",
   "resumo_cmt_municipal": {
     "empenhado_bruto_reais": 59040961.68,
     "anulado_empenho_reais": 36948526.98,
@@ -7128,7 +7128,7 @@
       "licitacao": null,
       "licitacao_label": null,
       "desativado": "0",
-      "total": "2432",
+      "total": "2758",
       "valor_liquidacao": "0,00",
       "valor_pagamento": "0,00",
       "movimento": "Pagamento",
@@ -7158,7 +7158,7 @@
       "licitacao": null,
       "licitacao_label": null,
       "desativado": "0",
-      "total": "2432",
+      "total": "2758",
       "valor_liquidacao": "0,00",
       "valor_pagamento": "0,00",
       "movimento": "Liquidação",
@@ -7188,7 +7188,7 @@
       "licitacao": null,
       "licitacao_label": null,
       "desativado": "0",
-      "total": "2432",
+      "total": "2758",
       "valor_liquidacao": "0,00",
       "valor_pagamento": "0,00",
       "movimento": "Empenho",
