@@ -26,8 +26,6 @@ DATA_DIR.mkdir(parents=True, exist_ok=True)
 PDF_DIR.mkdir(parents=True, exist_ok=True)
 
 ctx = ssl.create_default_context()
-ctx.check_hostname = False
-ctx.verify_mode = ssl.CERT_NONE
 
 BASE_NG = "https://acessoainformacao.valparaisodegoias.go.gov.br"
 UA = "Mozilla/5.0 (X11; Linux x86_64) ProntoQuandoAuditoria/1.0"

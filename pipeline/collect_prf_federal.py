@@ -17,8 +17,6 @@ DATA_DIR = ROOT / "data"
 OUT_PRF_FED = DATA_DIR / "prf_e_federal.json"
 
 ctx = ssl.create_default_context()
-ctx.check_hostname = False
-ctx.verify_mode = ssl.CERT_NONE
 UA = "Mozilla/5.0 (X11; Linux x86_64) ProntoQuandoAuditoria/1.0"
 
 
