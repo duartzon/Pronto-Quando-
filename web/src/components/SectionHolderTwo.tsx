@@ -24,13 +24,13 @@ export function SectionHolderTwo({ data, onOpenVault, onSelectFinding }: Section
         />
 
         {/* CAPÍTULO 4: 12 DÚVIDAS RESPONDIDAS */}
-        <section id="duvidas" className="gb-section-lavender-fade py-16 sm:py-20 px-4 sm:px-10">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+        <section id="duvidas" className="gb-section-lavender-fade py-12 sm:py-20 px-4 sm:px-10">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-7 sm:mb-10">
             <div>
               <p className="font-mono text-[12px] uppercase tracking-[0.1em] text-gb-purple mb-1">
                 04 • Tira-Dúvidas
               </p>
-              <h2 className="text-[32px] sm:text-[42px] font-normal leading-[1.1] tracking-[-0.025em] text-gb-navy">
+              <h2 className="text-[28px] sm:text-[42px] font-normal leading-[1.1] tracking-[-0.025em] text-gb-navy">
                 12 dúvidas respondidas direto ao ponto
               </h2>
             </div>
@@ -64,17 +64,17 @@ export function SectionHolderTwo({ data, onOpenVault, onSelectFinding }: Section
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
             {visibleFindings.slice(carouselIdx, carouselIdx + 3).map((ach) => (
               <article
                 key={ach.codigo}
                 onClick={() => onSelectFinding(ach)}
-                className="group relative bg-gb-navyCase text-white rounded-gbSm p-6 flex flex-col justify-between min-h-[285px] cursor-pointer overflow-hidden border border-white/10 hover:-translate-y-1 transition-all duration-300 shadow-lg"
+                className="group relative bg-gb-navyCase text-white rounded-gbSm p-5 sm:p-6 flex flex-col justify-between md:min-h-[275px] cursor-pointer overflow-hidden border border-white/10 hover:-translate-y-1 transition-all duration-300 shadow-lg"
               >
                 <div className="h-[4px] w-full gb-spectrum-horizontal absolute top-0 left-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
 
                 <div>
-                  <div className="flex items-center justify-between gap-2 mb-3.5">
+                  <div className="flex items-center justify-between gap-2 mb-3">
                     <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-gb-brand200">
                       {ach.eixoNome}
                     </span>
@@ -83,7 +83,7 @@ export function SectionHolderTwo({ data, onOpenVault, onSelectFinding }: Section
                     </span>
                   </div>
 
-                  <h3 className="text-[18px] font-medium leading-snug text-white">
+                  <h3 className="text-[17px] sm:text-[18px] font-medium leading-snug text-white">
                     {ach.pergunta}
                   </h3>
                   <p className="mt-2 text-[14px] leading-snug text-white/80">
@@ -91,12 +91,12 @@ export function SectionHolderTwo({ data, onOpenVault, onSelectFinding }: Section
                   </p>
                 </div>
 
-                <div className="mt-5 pt-4 border-t border-white/15 flex items-end justify-between gap-2">
+                <div className="mt-4 pt-3.5 border-t border-white/15 flex items-end justify-between gap-2">
                   <div>
-                    <p className="text-[30px] font-normal leading-none text-white tabular-nums">
+                    <p className="text-[26px] sm:text-[30px] font-normal leading-none text-white tabular-nums">
                       {ach.metricaDestaque}
                     </p>
-                    <p className="mt-1.5 font-mono text-[11px] text-white/65">
+                    <p className="mt-1 font-mono text-[11px] text-white/65">
                       {ach.metricaLegenda}
                     </p>
                   </div>

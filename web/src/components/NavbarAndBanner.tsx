@@ -16,10 +16,10 @@ export function NavbarAndBanner({ kpis, onOpenVault }: NavbarProps) {
   return (
     <>
       {/* Barra de topo: 1 frase curta e imediata */}
-      <div className="w-full bg-gb-purple text-white min-h-[38px] px-4 py-1.5 flex items-center justify-center text-center text-[13px]">
-        <p className="flex flex-wrap items-center justify-center gap-2">
+      <div className="w-full bg-gb-purple text-white min-h-[36px] px-3 py-1.5 flex items-center justify-center text-center text-[12px] sm:text-[13px] leading-snug">
+        <p className="flex flex-wrap items-center justify-center gap-x-2 gap-y-0.5">
           <span className="font-semibold">+{kpis.diasAtrasoDesdePrazoOriginal} dias de atraso</span>
-          <span className="opacity-60">•</span>
+          <span className="hidden sm:inline opacity-60">•</span>
           <span>Sem empresa definida para os 15% finais</span>
           <a href="#historia" className="underline underline-offset-4 font-medium hover:text-gb-brand100">
             Ver linha do tempo →
@@ -29,7 +29,7 @@ export function NavbarAndBanner({ kpis, onOpenVault }: NavbarProps) {
 
       {/* Navbar limpa, direta, na ordem exata de leitura da página */}
       <header className="sticky top-0 z-50 w-full bg-white/95 backdrop-blur-[60px] border-b border-gb-border200">
-        <div className="max-w-gb mx-auto px-4 sm:px-8 h-[76px] flex items-center justify-between gap-4">
+        <div className="max-w-gb mx-auto px-4 sm:px-8 h-[64px] sm:h-[76px] flex items-center justify-between gap-4">
           <div className="flex items-center gap-7">
             <a href="#" className="focus:outline-none shrink-0">
               <BrandLogo variant="dark" />
@@ -95,27 +95,34 @@ export function NavbarAndBanner({ kpis, onOpenVault }: NavbarProps) {
         </div>
 
         {mobileOpen && (
-          <div className="lg:hidden bg-white border-b border-gb-border200 px-6 py-4 space-y-3">
-            <div className="flex flex-col space-y-2 text-[15px] text-gb-navy">
-              <a href="#impacto" onClick={() => setMobileOpen(false)} className="py-1">Impacto</a>
-              <a href="#historia" onClick={() => setMobileOpen(false)} className="py-1">História</a>
-              <a href="#dinheiro" onClick={() => setMobileOpen(false)} className="py-1">Dinheiro</a>
-              <a href="#duvidas" onClick={() => setMobileOpen(false)} className="py-1">12 Dúvidas</a>
-              <a href="#conclusao" onClick={() => setMobileOpen(false)} className="py-1">Conclusão</a>
-              <a href="#cobrar" onClick={() => setMobileOpen(false)} className="py-1">Cobrar</a>
+          <div className="lg:hidden bg-white border-b border-gb-border200 px-4 py-4 space-y-3">
+            <div className="grid grid-cols-2 gap-x-4 gap-y-2 text-[15px] font-medium text-gb-navy">
+              <a href="#impacto" onClick={() => setMobileOpen(false)} className="py-1.5">Impacto</a>
+              <a href="#historia" onClick={() => setMobileOpen(false)} className="py-1.5">História</a>
+              <a href="#dinheiro" onClick={() => setMobileOpen(false)} className="py-1.5">Dinheiro</a>
+              <a href="#duvidas" onClick={() => setMobileOpen(false)} className="py-1.5">12 Dúvidas</a>
+              <a href="#conclusao" onClick={() => setMobileOpen(false)} className="py-1.5">Conclusão</a>
+              <a href="#cobrar" onClick={() => setMobileOpen(false)} className="py-1.5">Cobrar</a>
             </div>
-            <div className="pt-2 grid grid-cols-2 gap-2">
+            <div className="pt-3 border-t border-gb-border100 grid grid-cols-3 gap-2">
               <button
                 type="button"
                 onClick={() => { setMobileOpen(false); onOpenVault('documentos'); }}
-                className="py-2.5 text-[14px] font-medium border border-gb-border300 rounded-gbXs text-gb-navy"
+                className="py-2.5 text-[13px] font-medium border border-gb-border300 rounded-gbXs text-gb-navy"
               >
                 43 PDFs
               </button>
               <button
                 type="button"
+                onClick={() => { setMobileOpen(false); onOpenVault('despesas'); }}
+                className="py-2.5 text-[13px] font-medium border border-gb-border300 rounded-gbXs text-gb-navy"
+              >
+                Pagamentos
+              </button>
+              <button
+                type="button"
                 onClick={() => { setMobileOpen(false); onOpenVault('achados'); }}
-                className="py-2.5 text-[14px] font-medium bg-gb-purple text-white rounded-gbXs"
+                className="py-2.5 text-[13px] font-medium bg-gb-purple text-white rounded-gbXs"
               >
                 Ver Provas
               </button>

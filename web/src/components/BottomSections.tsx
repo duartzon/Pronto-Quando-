@@ -33,17 +33,17 @@ export function BottomSections({ data, onOpenVault }: BottomSectionsProps) {
   return (
     <>
       {/* CAPÍTULO 5A: CONCLUSÃO DA OBRA */}
-      <section id="conclusao" className="w-full bg-white py-16 sm:py-20 border-t border-gb-border100">
+      <section id="conclusao" className="w-full bg-white py-12 sm:py-20 border-t border-gb-border100">
         <div className="max-w-gb mx-auto px-4 sm:px-8">
-          <div className="bg-gb-navy text-white rounded-gbMd p-6 sm:p-10 shadow-xl relative overflow-hidden">
+          <div className="bg-gb-navy text-white rounded-gbMd p-5 sm:p-10 shadow-xl relative overflow-hidden">
             <div className="h-[4px] w-full gb-spectrum-horizontal absolute top-0 left-0" />
 
-            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-7 border-b border-white/10">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 sm:gap-4 pb-5 sm:pb-7 border-b border-white/10">
               <div>
                 <p className="font-mono text-[12px] uppercase tracking-[0.1em] text-gb-tealSoft mb-1">
                   05 • Resumo Final
                 </p>
-                <h2 className="text-[28px] sm:text-[38px] font-normal leading-[1.12] tracking-[-0.02em]">
+                <h2 className="text-[26px] sm:text-[38px] font-normal leading-[1.12] tracking-[-0.02em]">
                   Conclusão: onde a obra está parada hoje
                 </h2>
               </div>
@@ -52,39 +52,39 @@ export function BottomSections({ data, onOpenVault }: BottomSectionsProps) {
               </span>
             </div>
 
-            <div className="mt-7 grid grid-cols-1 md:grid-cols-3 gap-6">
-              <div className="bg-white/[0.04] border border-white/10 rounded-gbSm p-5">
+            <div className="mt-5 sm:mt-7 grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
+              <div className="bg-white/[0.04] border border-white/10 rounded-gbSm p-4 sm:p-5">
                 <span className="font-mono text-[11px] uppercase tracking-wider text-gb-brand200">
                   01 • Por que travou
                 </span>
-                <h3 className="mt-2 text-[18px] font-medium text-white leading-snug">
+                <h3 className="mt-1.5 text-[17px] sm:text-[18px] font-medium text-white leading-snug">
                   Começou sem projeto pronto e secou o caixa
                 </h3>
-                <p className="mt-2 text-[13px] text-white/75 leading-relaxed">
+                <p className="mt-2 text-[14px] sm:text-[13px] text-white/80 leading-relaxed">
                   Licitada em 2023 por R$ 2,11 mi acima da concorrente, parou quando a Prefeitura fechou 2024 com só R$ 1,20 mi livre.
                 </p>
               </div>
 
-              <div className="bg-white/[0.04] border border-white/10 rounded-gbSm p-5">
+              <div className="bg-white/[0.04] border border-white/10 rounded-gbSm p-4 sm:p-5">
                 <span className="font-mono text-[11px] uppercase tracking-wider text-amber-300">
                   02 • Situação hoje
                 </span>
-                <h3 className="mt-2 text-[18px] font-medium text-white leading-snug">
+                <h3 className="mt-1.5 text-[17px] sm:text-[18px] font-medium text-white leading-snug">
                   Parada nos 85%, sem empresa e sem prazo
                 </h3>
-                <p className="mt-2 text-[13px] text-white/75 leading-relaxed">
+                <p className="mt-2 text-[14px] sm:text-[13px] text-white/80 leading-relaxed">
                   Consumiu R$ 23,05 mi municipais e passou ao DNIT (+R$ 12 mi), mas a construtora saiu faltando ~15% (asfalto e sinalização).
                 </p>
               </div>
 
-              <div className="bg-white/[0.04] border border-white/10 rounded-gbSm p-5">
+              <div className="bg-white/[0.04] border border-white/10 rounded-gbSm p-4 sm:p-5">
                 <span className="font-mono text-[11px] uppercase tracking-wider text-gb-tealSoft">
                   03 • Sem resposta oficial
                 </span>
-                <h3 className="mt-2 text-[18px] font-medium text-white leading-snug">
+                <h3 className="mt-1.5 text-[17px] sm:text-[18px] font-medium text-white leading-snug">
                   Nova construtora, conta final e multa
                 </h3>
-                <p className="mt-2 text-[13px] text-white/75 leading-relaxed">
+                <p className="mt-2 text-[14px] sm:text-[13px] text-white/80 leading-relaxed">
                   DNIT e Prefeitura ainda precisam responder quando entra nova empresa, qual será o custo final e se houve multa pelo atraso.
                 </p>
               </div>
@@ -94,26 +94,26 @@ export function BottomSections({ data, onOpenVault }: BottomSectionsProps) {
       </section>
 
       {/* CAPÍTULO 5B: COBRAR E BAIXAR PROVAS (Ação Cidadã unificada) */}
-      <section id="cobrar" className="w-full bg-gb-lavender py-16 sm:py-20 border-t border-gb-border100">
+      <section id="cobrar" className="w-full bg-gb-lavender py-12 sm:py-20 border-t border-gb-border100">
         <div className="max-w-gb mx-auto px-4 sm:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 sm:gap-10 items-center">
             <div className="lg:col-span-5">
               <p className="font-mono text-[12px] uppercase tracking-[0.1em] text-gb-purple mb-2">
                 06 • Agir e Conferir
               </p>
-              <h2 className="text-[32px] sm:text-[42px] font-normal leading-[1.1] tracking-[-0.025em] text-gb-navy">
+              <h2 className="text-[28px] sm:text-[42px] font-normal leading-[1.1] tracking-[-0.025em] text-gb-navy">
                 Cobre respostas oficiais em 1 clique
               </h2>
               <p className="mt-3 text-[15px] text-gb-textSecondary">
                 Copie o pedido pronto e protocole grátis no DNIT ou na Prefeitura.
               </p>
 
-              <div className="mt-6 flex flex-wrap gap-3">
+              <div className="mt-5 sm:mt-6 flex flex-col sm:flex-row flex-wrap gap-2.5 sm:gap-3">
                 <a
                   href="https://falabr.cgu.gov.br"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-5 py-2.5 text-[14px] font-medium text-white bg-gb-purple hover:bg-gb-purple600 rounded-gbXs transition-colors"
+                  className="inline-flex items-center justify-center gap-2 px-5 py-2.5 text-[14px] font-medium text-white bg-gb-purple hover:bg-gb-purple600 rounded-gbXs transition-colors"
                 >
                   <span>Abrir Fala.BR (DNIT)</span>
                   <ArrowRight className="w-4 h-4" />
@@ -122,7 +122,7 @@ export function BottomSections({ data, onOpenVault }: BottomSectionsProps) {
                   href="https://acessoainformacao.valparaisodegoias.go.gov.br/cidadao/ouvidoria/esic"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-5 py-2.5 text-[14px] font-medium text-gb-navy bg-white border border-gb-border300 hover:border-gb-navy rounded-gbXs transition-colors"
+                  className="inline-flex items-center justify-center px-5 py-2.5 text-[14px] font-medium text-gb-navy bg-white border border-gb-border300 hover:border-gb-navy rounded-gbXs transition-colors"
                 >
                   Ouvidoria da Prefeitura
                 </a>
@@ -130,7 +130,7 @@ export function BottomSections({ data, onOpenVault }: BottomSectionsProps) {
             </div>
 
             <div className="lg:col-span-7">
-              <div className="bg-white rounded-gbMd border border-gb-border200 shadow-gbCard p-5 sm:p-6">
+              <div className="bg-white rounded-gbMd border border-gb-border200 shadow-gbCard p-4 sm:p-6">
                 <select
                   id="lai-switcher"
                   aria-label="Escolher modelo de pedido"
@@ -145,7 +145,7 @@ export function BottomSections({ data, onOpenVault }: BottomSectionsProps) {
                   ))}
                 </select>
 
-                <div className="mt-3 relative bg-[#1e1e1e] text-[#f1f1f4] rounded-gbSm p-4 font-mono text-[12px] leading-relaxed overflow-x-auto max-h-[210px] overflow-y-auto">
+                <div className="mt-3 relative bg-[#1e1e1e] text-[#f1f1f4] rounded-gbSm p-3.5 sm:p-4 font-mono text-[12px] leading-relaxed overflow-x-auto max-h-[220px] overflow-y-auto">
                   <button
                     type="button"
                     onClick={handleCopy}
@@ -166,7 +166,7 @@ export function BottomSections({ data, onOpenVault }: BottomSectionsProps) {
                   <pre className="whitespace-pre-wrap break-words pr-2">{activeTemplate.conteudoCopiavel}</pre>
                 </div>
 
-                <div className="mt-3 flex items-center justify-between gap-2 text-[12px]">
+                <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-[12px]">
                   <span className="text-gb-textMuted truncate">{activeTemplate.orgaoDestino}</span>
                   <a
                     href={activeTemplate.urlCanal}
@@ -183,8 +183,8 @@ export function BottomSections({ data, onOpenVault }: BottomSectionsProps) {
           </div>
 
           {/* Provas e Downloads agrupados no fechamento */}
-          <div className="mt-10 pt-8 border-t border-gb-border200 grid grid-cols-1 md:grid-cols-2 gap-5">
-            <div className="bg-white rounded-gbSm border border-gb-border200 p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="mt-8 sm:mt-10 pt-6 sm:pt-8 border-t border-gb-border200 grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+            <div className="bg-white rounded-gbSm border border-gb-border200 p-4 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div className="flex items-start gap-3.5">
                 <div className="w-11 h-11 rounded-xl bg-gb-brand50 flex items-center justify-center shrink-0">
                   <SearchCode className="w-5 h-5 text-gb-purple" />
@@ -193,7 +193,7 @@ export function BottomSections({ data, onOpenVault }: BottomSectionsProps) {
                   <h3 className="text-[17px] font-semibold text-gb-navy">
                     {kpis.totalDocumentosAuditados} PDFs Oficiais
                   </h3>
-                  <p className="text-[13px] text-gb-textSecondary">
+                  <p className="text-[14px] sm:text-[13px] text-gb-textSecondary">
                     Editais, contratos, aditivos e recibos sem cadastro.
                   </p>
                 </div>
@@ -201,14 +201,14 @@ export function BottomSections({ data, onOpenVault }: BottomSectionsProps) {
               <button
                 type="button"
                 onClick={() => onOpenVault('documentos')}
-                className="w-fit shrink-0 inline-flex items-center gap-1.5 px-4 py-2 text-[13px] font-medium text-white bg-gb-purple hover:bg-gb-purple600 rounded-gbXs transition-colors"
+                className="w-full sm:w-fit shrink-0 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 sm:py-2 text-[13px] font-medium text-white bg-gb-purple hover:bg-gb-purple600 rounded-gbXs transition-colors"
               >
                 <span>Abrir PDFs</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </button>
             </div>
 
-            <div className="bg-white rounded-gbSm border border-gb-border200 p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="bg-white rounded-gbSm border border-gb-border200 p-4 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div className="flex items-start gap-3.5">
                 <div className="w-11 h-11 rounded-xl bg-emerald-50 flex items-center justify-center shrink-0">
                   <Download className="w-5 h-5 text-gb-tealDeep" />
@@ -217,23 +217,23 @@ export function BottomSections({ data, onOpenVault }: BottomSectionsProps) {
                   <h3 className="text-[17px] font-semibold text-gb-navy">
                     Planilhas Abertas
                   </h3>
-                  <p className="text-[13px] text-gb-textSecondary">
+                  <p className="text-[14px] sm:text-[13px] text-gb-textSecondary">
                     96 lançamentos financeiros e lista SHA-256 para Excel.
                   </p>
                 </div>
               </div>
-              <div className="flex items-center gap-2 shrink-0">
+              <div className="grid grid-cols-2 sm:flex items-center gap-2 shrink-0 w-full sm:w-auto">
                 <a
                   href="/data/pagamentos_empenhos_cmt.csv"
                   download
-                  className="inline-flex items-center gap-1.5 px-4 py-2 text-[13px] font-medium text-gb-navy border border-gb-border300 hover:border-gb-navy rounded-gbXs transition-colors"
+                  className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 sm:py-2 text-[13px] font-medium text-gb-navy border border-gb-border300 hover:border-gb-navy rounded-gbXs transition-colors"
                 >
                   <span>Gastos (.csv)</span>
                 </a>
                 <a
                   href="/data/documentos_sha256.csv"
                   download
-                  className="inline-flex items-center gap-1.5 px-4 py-2 text-[13px] font-medium text-gb-navy border border-gb-border300 hover:border-gb-navy rounded-gbXs transition-colors"
+                  className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 sm:py-2 text-[13px] font-medium text-gb-navy border border-gb-border300 hover:border-gb-navy rounded-gbXs transition-colors"
                 >
                   <span>PDFs (.csv)</span>
                 </a>

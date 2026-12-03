@@ -70,16 +70,16 @@ export function EvidenceVaultModal({
 
   return (
     <div
-      className="fixed inset-0 z-[100] bg-gb-navy/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6"
+      className="fixed inset-0 z-[100] bg-gb-navy/70 backdrop-blur-sm flex items-center justify-center p-0 sm:p-6"
       role="dialog"
       aria-modal="true"
     >
-      <div className="relative bg-white w-full max-w-5xl max-h-[90vh] rounded-gbMd shadow-2xl border border-gb-border200 flex flex-col overflow-hidden">
-        <div className="h-[4px] w-full gb-spectrum-horizontal" />
+      <div className="relative bg-white w-full max-w-5xl h-[100dvh] sm:h-auto sm:max-h-[90vh] rounded-none sm:rounded-gbMd shadow-2xl border border-gb-border200 flex flex-col overflow-hidden">
+        <div className="h-[4px] w-full gb-spectrum-horizontal shrink-0" />
 
         {/* Header curto */}
-        <div className="px-5 py-3.5 border-b border-gb-border100 flex items-center justify-between gap-4">
-          <h2 className="text-[18px] font-semibold text-gb-navy">Provas Oficiais da Obra</h2>
+        <div className="px-4 sm:px-5 py-3 border-b border-gb-border100 flex items-center justify-between gap-4 shrink-0">
+          <h2 className="text-[17px] sm:text-[18px] font-semibold text-gb-navy">Provas Oficiais da Obra</h2>
           <button
             type="button"
             onClick={onClose}
@@ -91,8 +91,8 @@ export function EvidenceVaultModal({
         </div>
 
         {/* Abas + Busca */}
-        <div className="px-5 py-2.5 bg-gb-bg border-b border-gb-border100 flex flex-col md:flex-row md:items-center justify-between gap-2.5">
-          <div className="flex flex-wrap gap-1.5">
+        <div className="px-4 sm:px-5 py-2.5 bg-gb-bg border-b border-gb-border100 flex flex-col md:flex-row md:items-center justify-between gap-2.5 shrink-0">
+          <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-1.5">
             {[
               { id: 'achados', label: '12 Dúvidas', Icon: Scale },
               { id: 'documentos', label: `${data.documentosOficiais.length} PDFs`, Icon: FileText },
@@ -106,13 +106,13 @@ export function EvidenceVaultModal({
                   onClearFinding();
                   setTab(t.id as typeof tab);
                 }}
-                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-gbXs text-[13px] font-medium transition-colors ${
+                className={`inline-flex items-center justify-center sm:justify-start gap-1.5 px-3 py-1.5 rounded-gbXs text-[12px] sm:text-[13px] font-medium transition-colors ${
                   tab === t.id
                     ? 'bg-gb-purple text-white'
                     : 'bg-white text-gb-textSecondary border border-gb-border200 hover:border-gb-navy'
                 }`}
               >
-                <t.Icon className="w-3.5 h-3.5" />
+                <t.Icon className="w-3.5 h-3.5 shrink-0" />
                 <span>{t.label}</span>
               </button>
             ))}
@@ -131,7 +131,7 @@ export function EvidenceVaultModal({
         </div>
 
         {/* Conteúdo */}
-        <div className="p-5 overflow-y-auto flex-1 space-y-3">
+        <div className="p-4 sm:p-5 overflow-y-auto flex-1 space-y-3">
           {/* ABA 1: 12 DÚVIDAS */}
           {tab === 'achados' && (
             <div className="space-y-3">
@@ -206,52 +206,86 @@ export function EvidenceVaultModal({
 
           {/* ABA 2: 43 PDFs */}
           {tab === 'documentos' && (
-            <div className="border border-gb-border200 rounded-gbSm overflow-hidden">
-              <div className="overflow-x-auto">
-                <table className="w-full text-left border-collapse text-[13px]">
-                  <thead>
-                    <tr className="bg-gb-bg border-b border-gb-border200 font-mono text-[11px] uppercase text-gb-textSubtle">
-                      <th className="py-2.5 px-3">Contrato</th>
-                      <th className="py-2.5 px-3">Documento</th>
-                      <th className="py-2.5 px-3 text-right">Tamanho</th>
-                      <th className="py-2.5 px-3">SHA-256</th>
-                      <th className="py-2.5 px-3 text-right">Link</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-gb-border100">
-                    {filteredDocs.map((doc) => (
-                      <tr key={doc.id} className="hover:bg-gb-brand25/60">
-                        <td className="py-2 px-3 font-mono text-[11px] text-gb-purple whitespace-nowrap">
-                          {doc.instrumento}
-                        </td>
-                        <td className="py-2 px-3 font-medium text-gb-navy">{doc.titulo}</td>
-                        <td className="py-2 px-3 text-right font-mono text-[11px] text-gb-textSubtle whitespace-nowrap tabular-nums">
-                          {doc.paginas ? `${doc.paginas}p • ` : ''}
-                          {formatBytes(doc.tamanhoBytes)}
-                        </td>
-                        <td className="py-2 px-3 font-mono text-[11px] text-gb-textMuted">
-                          <span className="inline-flex items-center gap-1">
-                            <CheckCircle2 className="w-3 h-3 text-emerald-600 shrink-0" />
-                            {doc.sha256.slice(0, 12)}…
-                          </span>
-                        </td>
-                        <td className="py-2 px-3 text-right whitespace-nowrap">
-                          <a
-                            href={doc.urlPublicaBase}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 font-mono text-[12px] text-gb-purple hover:underline"
-                          >
-                            <span>PDF</span>
-                            <ExternalLink className="w-3 h-3" />
-                          </a>
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
+            <>
+              {/* Mobile cards (sem rolagem horizontal forçada) */}
+              <div className="md:hidden space-y-2.5">
+                {filteredDocs.map((doc) => (
+                  <div key={doc.id} className="p-3.5 rounded-gbSm border border-gb-border200 bg-white space-y-2">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-mono text-[11px] text-gb-purple font-semibold">{doc.instrumento}</span>
+                      <span className="font-mono text-[11px] text-gb-textSubtle tabular-nums">
+                        {doc.paginas ? `${doc.paginas}p • ` : ''}
+                        {formatBytes(doc.tamanhoBytes)}
+                      </span>
+                    </div>
+                    <p className="text-[14px] font-medium text-gb-navy leading-snug">{doc.titulo}</p>
+                    <div className="pt-2 border-t border-gb-border100 flex items-center justify-between gap-2">
+                      <span className="inline-flex items-center gap-1 font-mono text-[11px] text-gb-textMuted">
+                        <CheckCircle2 className="w-3 h-3 text-emerald-600 shrink-0" />
+                        {doc.sha256.slice(0, 12)}…
+                      </span>
+                      <a
+                        href={doc.urlPublicaBase}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 font-mono text-[12px] font-semibold text-gb-purple hover:underline"
+                      >
+                        <span>Abrir PDF</span>
+                        <ExternalLink className="w-3 h-3" />
+                      </a>
+                    </div>
+                  </div>
+                ))}
               </div>
-            </div>
+
+              {/* Desktop table */}
+              <div className="hidden md:block border border-gb-border200 rounded-gbSm overflow-hidden">
+                <div className="overflow-x-auto">
+                  <table className="w-full text-left border-collapse text-[13px]">
+                    <thead>
+                      <tr className="bg-gb-bg border-b border-gb-border200 font-mono text-[11px] uppercase text-gb-textSubtle">
+                        <th className="py-2.5 px-3">Contrato</th>
+                        <th className="py-2.5 px-3">Documento</th>
+                        <th className="py-2.5 px-3 text-right">Tamanho</th>
+                        <th className="py-2.5 px-3">SHA-256</th>
+                        <th className="py-2.5 px-3 text-right">Link</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-gb-border100">
+                      {filteredDocs.map((doc) => (
+                        <tr key={doc.id} className="hover:bg-gb-brand25/60">
+                          <td className="py-2 px-3 font-mono text-[11px] text-gb-purple whitespace-nowrap">
+                            {doc.instrumento}
+                          </td>
+                          <td className="py-2 px-3 font-medium text-gb-navy">{doc.titulo}</td>
+                          <td className="py-2 px-3 text-right font-mono text-[11px] text-gb-textSubtle whitespace-nowrap tabular-nums">
+                            {doc.paginas ? `${doc.paginas}p • ` : ''}
+                            {formatBytes(doc.tamanhoBytes)}
+                          </td>
+                          <td className="py-2 px-3 font-mono text-[11px] text-gb-textMuted">
+                            <span className="inline-flex items-center gap-1">
+                              <CheckCircle2 className="w-3 h-3 text-emerald-600 shrink-0" />
+                              {doc.sha256.slice(0, 12)}…
+                            </span>
+                          </td>
+                          <td className="py-2 px-3 text-right whitespace-nowrap">
+                            <a
+                              href={doc.urlPublicaBase}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1 font-mono text-[12px] text-gb-purple hover:underline"
+                            >
+                              <span>PDF</span>
+                              <ExternalLink className="w-3 h-3" />
+                            </a>
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </>
           )}
 
           {/* ABA 3: PAGAMENTOS */}
@@ -260,31 +294,62 @@ export function EvidenceVaultModal({
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mb-3">
                 <div className="p-2.5 rounded-gbXs bg-gb-bg border border-gb-border100">
                   <p className="font-mono text-[10px] text-gb-textSubtle">RESERVADO LÍQUIDO</p>
-                  <p className="font-mono text-[14px] font-semibold text-gb-navy tabular-nums">
+                  <p className="font-mono text-[13px] sm:text-[14px] font-semibold text-gb-navy tabular-nums">
                     {formatBRL(data.kpis.empenhadoMunicipalLiquidoReais)}
                   </p>
                 </div>
                 <div className="p-2.5 rounded-gbXs bg-gb-bg border border-gb-border100">
                   <p className="font-mono text-[10px] text-gb-textSubtle">LIQUIDADO</p>
-                  <p className="font-mono text-[14px] font-semibold text-gb-navy tabular-nums">
+                  <p className="font-mono text-[13px] sm:text-[14px] font-semibold text-gb-navy tabular-nums">
                     {formatBRL(data.kpis.liquidadoMunicipalLiquidoReais)}
                   </p>
                 </div>
                 <div className="p-2.5 rounded-gbXs bg-gb-bg border border-gb-border100">
                   <p className="font-mono text-[10px] text-gb-textSubtle">PAGO NA CONTA</p>
-                  <p className="font-mono text-[14px] font-semibold text-emerald-700 tabular-nums">
+                  <p className="font-mono text-[13px] sm:text-[14px] font-semibold text-emerald-700 tabular-nums">
                     {formatBRL(data.kpis.pagoMunicipalLiquidoReais)}
                   </p>
                 </div>
                 <div className="p-2.5 rounded-gbXs bg-gb-bg border border-gb-border100">
                   <p className="font-mono text-[10px] text-gb-textSubtle">DIFERENÇA P/ R$ 24 MI</p>
-                  <p className="font-mono text-[14px] font-semibold text-rose-600 tabular-nums">
+                  <p className="font-mono text-[13px] sm:text-[14px] font-semibold text-rose-600 tabular-nums">
                     -R$ 952,5 mil
                   </p>
                 </div>
               </div>
 
-              <div className="border border-gb-border200 rounded-gbSm overflow-hidden">
+              {/* Mobile cards para pagamentos */}
+              <div className="md:hidden space-y-2.5">
+                {filteredDespesas.map((m, idx) => (
+                  <div key={idx} className="p-3.5 rounded-gbSm border border-gb-border200 bg-white space-y-1.5">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-mono text-[11px] text-gb-textSubtle tabular-nums">{m.data} • {m.empenho}</span>
+                      <span
+                        className={`px-2 py-0.5 rounded font-mono text-[10px] ${
+                          m.movimento.includes('pago') && m.valorReais > 0
+                            ? 'bg-emerald-50 text-emerald-800'
+                            : m.valorReais < 0
+                            ? 'bg-rose-50 text-rose-700'
+                            : 'bg-gb-brand50 text-gb-purple'
+                        }`}
+                      >
+                        {m.movimento}
+                      </span>
+                    </div>
+                    <p
+                      className={`font-mono text-[15px] font-semibold tabular-nums ${
+                        m.valorReais < 0 ? 'text-rose-600' : 'text-gb-navy'
+                      }`}
+                    >
+                      {formatBRL(m.valorReais)}
+                    </p>
+                    <p className="text-[12px] text-gb-textSecondary leading-snug">{m.descricao}</p>
+                  </div>
+                ))}
+              </div>
+
+              {/* Desktop table */}
+              <div className="hidden md:block border border-gb-border200 rounded-gbSm overflow-hidden">
                 <div className="overflow-x-auto">
                   <table className="w-full text-left border-collapse text-[12px]">
                     <thead>
