@@ -9,3 +9,4 @@ venv/
 .env
 .DS_Store
 data/raw_pdfs/
+security-audit/
