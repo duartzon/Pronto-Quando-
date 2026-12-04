@@ -15,18 +15,6 @@ export function NavbarAndBanner({ kpis, onOpenVault }: NavbarProps) {
 
   return (
     <>
-      {/* Barra de topo: 1 frase curta e imediata */}
-      <div className="w-full bg-gb-purple text-white min-h-[36px] px-3 py-1.5 flex items-center justify-center text-center text-[12px] sm:text-[13px] leading-snug">
-        <p className="flex flex-wrap items-center justify-center gap-x-2 gap-y-0.5">
-          <span className="font-semibold">+{kpis.diasAtrasoDesdePrazoOriginal} dias de atraso</span>
-          <span className="hidden sm:inline opacity-60">•</span>
-          <span>Liberação parcial prevista para 15/12/2026</span>
-          <a href="#historia" className="underline underline-offset-4 font-medium hover:text-gb-brand100">
-            Ver linha do tempo →
-          </a>
-        </p>
-      </div>
-
       {/* Navbar limpa, direta, na ordem exata de leitura da página */}
       <header className="sticky top-0 z-50 w-full bg-white/95 backdrop-blur-[60px] border-b border-gb-border200">
         <div className="max-w-gb mx-auto px-4 sm:px-8 h-[64px] sm:h-[76px] flex items-center justify-between gap-4">
