@@ -1,6 +1,7 @@
 /* eslint-disable @next/next/no-page-custom-font */
 import type { Metadata } from 'next';
 import { Inter, IBM_Plex_Mono } from 'next/font/google';
+import { Analytics } from '@vercel/analytics/next';
 import './globals.css';
 
 const inter = Inter({
@@ -40,6 +41,7 @@ export default function RootLayout({
       </head>
       <body className="bg-gb-bg text-gb-textPrimary font-sans antialiased selection:bg-gb-purple/20 selection:text-gb-navy">
         {children}
+        <Analytics />
       </body>
     </html>
   );
